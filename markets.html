@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1A2F" />
+  <meta name="description" content="Browse live prediction markets on PredictAfrica — football, elections, music, sports, politics, and more." />
+  <title>Markets — PredictAfrica</title>
+  <link rel="icon" type="image/png" href="/Predict.Africa.png" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: {
+        colors: {
+          navy:'#0A1A2F', surface:'#0E2340', elevated:'#132A4A',
+          teal:'#04C2C9', gold:'#D9A441', snow:'#F6F8F9', muted:'#8B9CB3'
+        },
+        fontFamily: { display:['Montserrat','sans-serif'], body:['Inter','sans-serif'] }
+      }}
+    };
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { background:#0A1A2F; color:#F6F8F9; font-family:'Inter',sans-serif; overflow-x:hidden; -webkit-font-smoothing:antialiased; }
+    .nav-glass { background:rgba(10,26,47,0.9); backdrop-filter:blur(16px); border-bottom:1px solid rgba(4,194,201,0.1); }
+    .btn-primary { background:linear-gradient(135deg,#04C2C9,#028F94); color:#0A1A2F; font-weight:700; border-radius:10px; padding:10px 22px; display:inline-flex; align-items:center; gap:8px; transition:transform .15s ease, box-shadow .15s ease; box-shadow:0 4px 20px rgba(4,194,201,0.25); }
+    .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(4,194,201,0.35); }
+    .btn-ghost { background:transparent; color:#8B9CB3; font-weight:500; padding:8px 16px; border-radius:8px; transition:color .15s, background .15s; }
+    .btn-ghost:hover { color:#F6F8F9; background:rgba(255,255,255,0.05); }
+    .market-card { background:#0E2340; border:1px solid rgba(4,194,201,0.12); border-radius:12px; overflow:hidden; cursor:pointer; transition:transform .25s cubic-bezier(.34,1.56,.64,1), box-shadow .25s ease, border-color .25s ease; }
+    .market-card:hover { transform:translateY(-4px); box-shadow:0 12px 40px rgba(4,194,201,0.12), 0 4px 16px rgba(0,0,0,0.4); border-color:rgba(4,194,201,0.28); }
+    .cat-pill { padding:6px 16px; border-radius:999px; font-size:.8125rem; font-weight:600; border:1.5px solid rgba(4,194,201,0.2); color:#8B9CB3; background:transparent; cursor:pointer; transition:all .2s ease; white-space:nowrap; }
+    .cat-pill:hover { color:#F6F8F9; border-color:rgba(4,194,201,0.4); }
+    .cat-pill.active { background:#04C2C9; color:#0A1A2F; border-color:#04C2C9; }
+    .filter-select { background:#0E2340; border:1px solid rgba(4,194,201,0.2); color:#F6F8F9; border-radius:8px; padding:8px 12px; font-size:.875rem; outline:none; cursor:pointer; }
+    .filter-select:focus { border-color:rgba(4,194,201,0.4); }
+    .prob-bar { height:4px; background:rgba(139,156,179,0.2); border-radius:999px; overflow:hidden; }
+    .prob-fill { height:100%; border-radius:999px; }
+    .thumb-football { background:linear-gradient(135deg,#0B2E14,#173D1E); }
+    .thumb-elections { background:linear-gradient(135deg,#2B1A05,#3A2608); }
+    .thumb-music { background:linear-gradient(135deg,#1A0B28,#271440); }
+    .thumb-sports { background:linear-gradient(135deg,#062028,#0A2E38); }
+    .thumb-politics { background:linear-gradient(135deg,#280A0A,#381414); }
+    .thumb-celebs { background:linear-gradient(135deg,#271500,#3A2000); }
+    .thumb-crypto { background:linear-gradient(135deg,#0A0A28,#141438); }
+    .thumb-epl { background:linear-gradient(135deg,#150820,#220D35); }
+    .thumb-laliga { background:linear-gradient(135deg,#1E1200,#2E1C00); }
+    .thumb-bundesliga { background:linear-gradient(135deg,#1E0808,#300E0E); }
+    .thumb-ligue1 { background:linear-gradient(135deg,#050A1E,#0A1030); }
+    .thumb-ucl { background:linear-gradient(135deg,#020614,#060D28); }
+    .thumb-afcon { background:linear-gradient(135deg,#0A1A05,#122800); }
+    .thumb-cricket { background:linear-gradient(135deg,#061805,#0C2808); }
+    .thumb-rugby { background:linear-gradient(135deg,#1A1005,#2A1A08); }
+    .thumb-economics { background:linear-gradient(135deg,#041A18,#062822); }
+    .thumb-population { background:linear-gradient(135deg,#0A0C20,#101630); }
+    .search-input { background:#0E2340; border:1px solid rgba(4,194,201,0.2); color:#F6F8F9; border-radius:10px; padding:10px 16px 10px 40px; width:100%; outline:none; font-size:.875rem; transition:border-color .2s; }
+    .search-input:focus { border-color:rgba(4,194,201,0.4); }
+    .search-input::placeholder { color:#8B9CB3; }
+    ::-webkit-scrollbar { width:6px; } ::-webkit-scrollbar-track { background:#0A1A2F; } ::-webkit-scrollbar-thumb { background:rgba(4,194,201,0.3); border-radius:999px; }
+    .fade-in { opacity:1; }
+    @keyframes fadeIn { from { opacity:1; transform:translateY(0); } to { opacity:1; transform:translateY(0); } }
+    #mobile-menu { display:none; } #mobile-menu.open { display:block; }
+    .pulse-dot { width:8px; height:8px; background:#04C2C9; border-radius:50%; display:inline-block; animation:pulse 2s infinite; }
+    @keyframes pulse { 0%,100% { box-shadow:0 0 0 0 rgba(4,194,201,.5); } 50% { box-shadow:0 0 0 6px rgba(4,194,201,0); } }
+    .sort-btn { padding:6px 14px; border-radius:8px; font-size:.8125rem; font-weight:600; color:#8B9CB3; border:1px solid transparent; cursor:pointer; transition:all .2s; }
+    .sort-btn:hover { color:#F6F8F9; border-color:rgba(4,194,201,0.2); }
+    .sort-btn.active { color:#04C2C9; background:rgba(4,194,201,0.08); border-color:rgba(4,194,201,0.25); }
+    .badge { display:inline-flex; align-items:center; gap:6px; padding:4px 10px; background:rgba(4,194,201,0.1); border:1px solid rgba(4,194,201,0.25); border-radius:999px; font-size:.75rem; font-weight:600; color:#04C2C9; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-glass">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 flex-shrink-0" aria-label="PredictAfrica Home">
+      <img src="./Predict.Africa.png" alt="PredictAfrica" class="h-9 w-auto" />
+    </a>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="markets.html" class="btn-ghost text-sm" style="color:#04C2C9;">Markets</a>
+      <a href="create-market.html" class="btn-ghost text-sm">Create</a>
+      <a href="leaderboard.html" class="btn-ghost text-sm">Leaderboard</a>
+      <a href="blog.html" class="btn-ghost text-sm">Blog</a>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="auth.html" class="btn-ghost text-sm">Sign In</a>
+      <a href="auth.html#signup" class="btn-primary text-sm px-5 py-2.5">Get Started</a>
+    </div>
+    <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/5" aria-label="Toggle menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu" class="nav-glass border-t border-white/5 px-4 py-4 space-y-1">
+    <a href="markets.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium" style="color:#04C2C9;">Markets</a>
+    <a href="create-market.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-snow/80 hover:bg-white/5">Create Market</a>
+    <a href="leaderboard.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-snow/80 hover:bg-white/5">Leaderboard</a>
+    <div class="pt-3 flex flex-col gap-2">
+      <a href="auth.html" class="block text-center py-2.5 text-sm font-semibold text-snow/80 border border-white/15 rounded-lg">Sign In</a>
+      <a href="auth.html#signup" class="btn-primary text-sm w-full justify-center py-2.5">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="pt-16" style="background:linear-gradient(180deg,#0B1E35 0%,#0A1A2F 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <div class="badge mb-3"><span class="pulse-dot"></span> 8,400+ Live Markets</div>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl" style="letter-spacing:-0.02em;">Explore Markets</h1>
+        <p class="text-muted text-sm mt-1">Predict, stake, and win across sports, politics, music and more.</p>
+      </div>
+      <a href="create-market.html" class="btn-primary text-sm flex-shrink-0">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Create Market
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS BAR -->
+<div class="sticky top-16 z-40" style="background:rgba(10,26,47,0.97); backdrop-filter:blur(12px); border-bottom:1px solid rgba(4,194,201,0.08);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3">
+    <!-- Category pills (scrollable) -->
+    <div class="flex gap-2 overflow-x-auto pb-1 mb-3" style="scrollbar-width:none;">
+      <button class="cat-pill active" data-cat="all">All</button>
+      <button class="cat-pill" data-cat="football">⚽ Football</button>
+      <button class="cat-pill" data-cat="afcon">🌍 AFCON</button>
+      <button class="cat-pill" data-cat="epl">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+      <button class="cat-pill" data-cat="laliga">🇪🇸 La Liga</button>
+      <button class="cat-pill" data-cat="bundesliga">🇩🇪 Bundesliga</button>
+      <button class="cat-pill" data-cat="ligue1">🇫🇷 Ligue 1</button>
+      <button class="cat-pill" data-cat="ucl">🏆 Champions League</button>
+      <button class="cat-pill" data-cat="cricket">🏏 Cricket</button>
+      <button class="cat-pill" data-cat="rugby">🏉 Rugby</button>
+      <button class="cat-pill" data-cat="elections">🗳️ Elections</button>
+      <button class="cat-pill" data-cat="politics">🏛️ Politics</button>
+      <button class="cat-pill" data-cat="economics">📈 Economics</button>
+      <button class="cat-pill" data-cat="population">👥 Population</button>
+      <button class="cat-pill" data-cat="sports">🏃 Sports</button>
+      <button class="cat-pill" data-cat="music">🎵 Music</button>
+      <button class="cat-pill" data-cat="celebs">⭐ Celebs</button>
+      <button class="cat-pill" data-cat="crypto">₿ Crypto</button>
+    </div>
+    <!-- Sort + filter row -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex gap-1">
+        <button class="sort-btn active" data-sort="trending">🔥 Trending</button>
+        <button class="sort-btn" data-sort="new">🆕 New</button>
+        <button class="sort-btn" data-sort="closing">⏰ Closing Soon</button>
+        <button class="sort-btn" data-sort="volume">📊 Most Volume</button>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-muted" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" placeholder="Search markets…" class="search-input" style="width:220px;" />
+        </div>
+        <select class="filter-select" id="region-filter">
+          <option value="">All Regions</option>
+          <option value="west-africa">West Africa</option>
+          <option value="east-africa">East Africa</option>
+          <option value="south-africa">Southern Africa</option>
+          <option value="north-africa">North Africa</option>
+          <option value="central-africa">Central Africa</option>
+          <option value="global">Global</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARKETS GRID -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-8">
+  <div class="flex items-center justify-between mb-5">
+    <p class="text-muted text-sm"><span id="results-count" class="text-snow font-semibold">24</span> markets found</p>
+    <div class="flex items-center gap-2 text-muted text-sm">
+      <span>View:</span>
+      <button id="view-grid" class="p-1.5 rounded-lg" style="color:#04C2C9; background:rgba(4,194,201,0.1);" title="Grid view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+      </button>
+      <button id="view-list" class="p-1.5 rounded-lg hover:bg-white/5" style="color:#8B9CB3;" title="List view">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div id="markets-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" role="list"></div>
+
+  <!-- Load more -->
+  <div class="text-center mt-10">
+    <button id="load-more" class="px-8 py-3 rounded-xl text-sm font-semibold border transition-all" style="border-color:rgba(4,194,201,0.25); color:#04C2C9; background:rgba(4,194,201,0.05);" onclick="loadMore()">
+      Load More Markets
+    </button>
+  </div>
+</main>
+
+<script>
+  // ─── Data ────────────────────────────────────────────────────────
+  const allMarkets = [
+    { id:1, cat:'football', title:'Will Nigeria qualify for the 2026 FIFA World Cup?', yes:67, no:33, vol:'$48.2K', closes:'Jun 15, 2026', region:'west-africa', thumb:'thumb-football', icon:'⚽', catColor:'#2ECC71', catLabel:'Football', hot:true },
+    { id:2, cat:'elections', title:'Will Bola Tinubu complete his first presidential term?', yes:78, no:22, vol:'$124.5K', closes:'May 29, 2027', region:'west-africa', thumb:'thumb-elections', icon:'🗳️', catColor:'#D9A441', catLabel:'Elections', hot:true },
+    { id:3, cat:'music', title:'Will Burna Boy win a Grammy Award in 2026?', yes:44, no:56, vol:'$31.8K', closes:'Feb 1, 2026', region:'global', thumb:'thumb-music', icon:'🎵', catColor:'#9B59B6', catLabel:'Music' },
+    { id:4, cat:'sports', title:'Will Kenya win 5+ gold medals at the 2028 Olympics?', yes:56, no:44, vol:'$19.3K', closes:'Aug 10, 2028', region:'east-africa', thumb:'thumb-sports', icon:'🏃', catColor:'#04C2C9', catLabel:'Sports' },
+    { id:5, cat:'politics', title:'Will South Africa hold snap elections before 2027?', yes:23, no:77, vol:'$67.4K', closes:'Mar 1, 2027', region:'south-africa', thumb:'thumb-politics', icon:'🏛️', catColor:'#E74C3C', catLabel:'Politics' },
+    { id:6, cat:'celebs', title:'Will Wizkid release a new album before July 2026?', yes:82, no:18, vol:'$27.6K', closes:'Jul 1, 2026', region:'global', thumb:'thumb-celebs', icon:'⭐', catColor:'#FF9F43', catLabel:'Celebs', hot:true },
+    { id:7, cat:'football', title:'Will Sadio Mané retire from international football in 2026?', yes:35, no:65, vol:'$22.1K', closes:'Dec 31, 2026', region:'west-africa', thumb:'thumb-football', icon:'⚽', catColor:'#2ECC71', catLabel:'Football' },
+    { id:8, cat:'elections', title:"Will Kenya's 2027 elections be decided in the first round?", yes:54, no:46, vol:'$88.7K', closes:'Aug 9, 2027', region:'east-africa', thumb:'thumb-elections', icon:'🗳️', catColor:'#D9A441', catLabel:'Elections', hot:true },
+    { id:9, cat:'music', title:'Will Tems collaborate with a major US artist in 2026?', yes:71, no:29, vol:'$14.9K', closes:'Dec 31, 2026', region:'global', thumb:'thumb-music', icon:'🎵', catColor:'#9B59B6', catLabel:'Music' },
+    { id:10, cat:'crypto', title:'Will Bitcoin reach $200K before end of 2026?', yes:39, no:61, vol:'$312.4K', closes:'Dec 31, 2026', region:'global', thumb:'thumb-crypto', icon:'₿', catColor:'#F7931A', catLabel:'Crypto', hot:true },
+    { id:11, cat:'sports', title:'Will a Nigerian athlete win gold at the 2026 Commonwealth Games?', yes:47, no:53, vol:'$11.2K', closes:'Mar 10, 2026', region:'west-africa', thumb:'thumb-sports', icon:'🏃', catColor:'#04C2C9', catLabel:'Sports' },
+    { id:12, cat:'politics', title:'Will the African Union expand to include a new observer state in 2026?', yes:31, no:69, vol:'$43.8K', closes:'Dec 31, 2026', region:'global', thumb:'thumb-politics', icon:'🏛️', catColor:'#E74C3C', catLabel:'Politics' },
+    { id:13, cat:'football', title:'Will Egypt win the 2027 Africa Cup of Nations?', yes:28, no:72, vol:'$56.3K', closes:'Feb 15, 2027', region:'north-africa', thumb:'thumb-football', icon:'⚽', catColor:'#2ECC71', catLabel:'Football' },
+    { id:14, cat:'celebs', title:'Will Davido and Chioma\'s wedding be featured in a major documentary?', yes:60, no:40, vol:'$8.7K', closes:'Jun 30, 2026', region:'global', thumb:'thumb-celebs', icon:'⭐', catColor:'#FF9F43', catLabel:'Celebs' },
+    { id:15, cat:'crypto', title:'Will a major African country adopt crypto as legal tender by 2027?', yes:22, no:78, vol:'$97.5K', closes:'Dec 31, 2027', region:'global', thumb:'thumb-crypto', icon:'₿', catColor:'#F7931A', catLabel:'Crypto' },
+    { id:16, cat:'elections', title:'Will Ghana\'s 2028 election result in a peaceful transition?', yes:84, no:16, vol:'$39.1K', closes:'Dec 8, 2028', region:'west-africa', thumb:'thumb-elections', icon:'🗳️', catColor:'#D9A441', catLabel:'Elections' },
+    { id:17, cat:'music', title:'Will Afrobeats be nominated for a Grammy category by 2027?', yes:66, no:34, vol:'$18.4K', closes:'Nov 30, 2026', region:'global', thumb:'thumb-music', icon:'🎵', catColor:'#9B59B6', catLabel:'Music' },
+    { id:18, cat:'football', title:'Will Senegal qualify for the 2026 FIFA World Cup knockout stage?', yes:73, no:27, vol:'$34.9K', closes:'Jul 1, 2026', region:'west-africa', thumb:'thumb-football', icon:'⚽', catColor:'#2ECC71', catLabel:'Football', hot:true },
+
+    // ── Premier League ──────────────────────────────────────────────
+    { id:19, cat:'epl', title:'Will Arsenal win the 2025/26 Premier League title?', yes:45, no:55, vol:'$187.3K', closes:'May 24, 2026', region:'global', thumb:'thumb-epl', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', catColor:'#E90052', catLabel:'Premier League', hot:true },
+    { id:20, cat:'epl', title:'Will Mohamed Salah finish as Premier League top scorer in 2025/26?', yes:62, no:38, vol:'$94.1K', closes:'May 24, 2026', region:'global', thumb:'thumb-epl', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', catColor:'#E90052', catLabel:'Premier League' },
+    { id:21, cat:'epl', title:'Will an African-born player win PL Player of the Season 2025/26?', yes:58, no:42, vol:'$52.7K', closes:'May 24, 2026', region:'global', thumb:'thumb-epl', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', catColor:'#E90052', catLabel:'Premier League', hot:true },
+    { id:22, cat:'epl', title:'Will Manchester City finish outside the top 4 in 2025/26?', yes:19, no:81, vol:'$71.4K', closes:'May 24, 2026', region:'global', thumb:'thumb-epl', icon:'🏴󠁧󠁢󠁥󠁮󠁧󠁿', catColor:'#E90052', catLabel:'Premier League' },
+
+    // ── La Liga ─────────────────────────────────────────────────────
+    { id:23, cat:'laliga', title:'Will Real Madrid win La Liga 2025/26?', yes:52, no:48, vol:'$143.8K', closes:'May 17, 2026', region:'global', thumb:'thumb-laliga', icon:'🇪🇸', catColor:'#FF6B00', catLabel:'La Liga', hot:true },
+    { id:24, cat:'laliga', title:'Will Vinicius Jr. win the FIFA Ballon d\'Or 2026?', yes:38, no:62, vol:'$109.2K', closes:'Oct 20, 2026', region:'global', thumb:'thumb-laliga', icon:'🇪🇸', catColor:'#FF6B00', catLabel:'La Liga' },
+    { id:25, cat:'laliga', title:'Will Barcelona finish above Real Madrid in La Liga 2025/26?', yes:47, no:53, vol:'$66.5K', closes:'May 17, 2026', region:'global', thumb:'thumb-laliga', icon:'🇪🇸', catColor:'#FF6B00', catLabel:'La Liga' },
+
+    // ── Bundesliga ──────────────────────────────────────────────────
+    { id:26, cat:'bundesliga', title:'Will Bayern Munich win the 2025/26 Bundesliga?', yes:68, no:32, vol:'$88.6K', closes:'May 16, 2026', region:'global', thumb:'thumb-bundesliga', icon:'🇩🇪', catColor:'#D41820', catLabel:'Bundesliga', hot:true },
+    { id:27, cat:'bundesliga', title:'Will a non-German player top the Bundesliga scoring charts in 2025/26?', yes:74, no:26, vol:'$31.2K', closes:'May 16, 2026', region:'global', thumb:'thumb-bundesliga', icon:'🇩🇪', catColor:'#D41820', catLabel:'Bundesliga' },
+
+    // ── Ligue 1 ─────────────────────────────────────────────────────
+    { id:28, cat:'ligue1', title:'Will PSG win Ligue 1 for the 10th consecutive title in 2025/26?', yes:76, no:24, vol:'$54.3K', closes:'May 23, 2026', region:'global', thumb:'thumb-ligue1', icon:'🇫🇷', catColor:'#A0C4FF', catLabel:'Ligue 1', hot:true },
+    { id:29, cat:'ligue1', title:'Will an African player win Ligue 1 Player of the Year 2026?', yes:65, no:35, vol:'$22.8K', closes:'May 23, 2026', region:'global', thumb:'thumb-ligue1', icon:'🇫🇷', catColor:'#A0C4FF', catLabel:'Ligue 1' },
+
+    // ── Champions League ────────────────────────────────────────────
+    { id:30, cat:'ucl', title:'Will a Premier League club win the 2025/26 Champions League?', yes:41, no:59, vol:'$234.7K', closes:'May 30, 2026', region:'global', thumb:'thumb-ucl', icon:'🏆', catColor:'#C9A84C', catLabel:'Champions League', hot:true },
+    { id:31, cat:'ucl', title:'Will an African player score in the 2026 Champions League final?', yes:55, no:45, vol:'$78.4K', closes:'May 30, 2026', region:'global', thumb:'thumb-ucl', icon:'🏆', catColor:'#C9A84C', catLabel:'Champions League' },
+    { id:32, cat:'ucl', title:'Will Real Madrid win the 2025/26 Champions League?', yes:28, no:72, vol:'$196.1K', closes:'May 30, 2026', region:'global', thumb:'thumb-ucl', icon:'🏆', catColor:'#C9A84C', catLabel:'Champions League' },
+
+    // ── AFCON ───────────────────────────────────────────────────────
+    { id:33, cat:'afcon', title:'Will Morocco win the 2027 Africa Cup of Nations?', yes:32, no:68, vol:'$112.4K', closes:'Feb 15, 2027', region:'north-africa', thumb:'thumb-afcon', icon:'🌍', catColor:'#27AE60', catLabel:'AFCON', hot:true },
+    { id:34, cat:'afcon', title:'Will Nigeria reach the AFCON 2027 semi-finals?', yes:61, no:39, vol:'$74.2K', closes:'Feb 8, 2027', region:'west-africa', thumb:'thumb-afcon', icon:'🌍', catColor:'#27AE60', catLabel:'AFCON', hot:true },
+    { id:35, cat:'afcon', title:'Will Ivory Coast defend their AFCON title in 2027?', yes:24, no:76, vol:'$48.9K', closes:'Feb 15, 2027', region:'west-africa', thumb:'thumb-afcon', icon:'🌍', catColor:'#27AE60', catLabel:'AFCON' },
+    { id:36, cat:'afcon', title:'Will AFCON 2027 set a new tournament attendance record?', yes:74, no:26, vol:'$19.3K', closes:'Feb 15, 2027', region:'north-africa', thumb:'thumb-afcon', icon:'🌍', catColor:'#27AE60', catLabel:'AFCON' },
+
+    // ── Cricket ─────────────────────────────────────────────────────
+    { id:37, cat:'cricket', title:'Will South Africa win the 2026 ICC T20 World Cup?', yes:22, no:78, vol:'$67.8K', closes:'Jun 30, 2026', region:'south-africa', thumb:'thumb-cricket', icon:'🏏', catColor:'#4CAF50', catLabel:'Cricket', hot:true },
+    { id:38, cat:'cricket', title:'Will Zimbabwe qualify for the 2026 ICC T20 World Cup main draw?', yes:55, no:45, vol:'$18.6K', closes:'Apr 15, 2026', region:'south-africa', thumb:'thumb-cricket', icon:'🏏', catColor:'#4CAF50', catLabel:'Cricket' },
+    { id:39, cat:'cricket', title:'Will an African team reach the semi-finals of the 2026 T20 World Cup?', yes:31, no:69, vol:'$44.1K', closes:'Jun 28, 2026', region:'global', thumb:'thumb-cricket', icon:'🏏', catColor:'#4CAF50', catLabel:'Cricket' },
+
+    // ── Rugby ───────────────────────────────────────────────────────
+    { id:40, cat:'rugby', title:'Will South Africa win the 2027 Rugby World Cup?', yes:38, no:62, vol:'$89.3K', closes:'Oct 23, 2027', region:'south-africa', thumb:'thumb-rugby', icon:'🏉', catColor:'#B5651D', catLabel:'Rugby', hot:true },
+    { id:41, cat:'rugby', title:'Will the Springboks become the first team to win back-to-back Rugby World Cups?', yes:35, no:65, vol:'$61.7K', closes:'Oct 23, 2027', region:'south-africa', thumb:'thumb-rugby', icon:'🏉', catColor:'#B5651D', catLabel:'Rugby' },
+    { id:42, cat:'rugby', title:'Will Kenya qualify for the 2027 Rugby World Cup?', yes:48, no:52, vol:'$12.4K', closes:'Dec 31, 2026', region:'east-africa', thumb:'thumb-rugby', icon:'🏉', catColor:'#B5651D', catLabel:'Rugby' },
+
+    // ── Economics ───────────────────────────────────────────────────
+    { id:43, cat:'economics', title:"Will Nigeria's annual inflation rate fall below 20% by end of 2026?", yes:44, no:56, vol:'$103.2K', closes:'Dec 31, 2026', region:'west-africa', thumb:'thumb-economics', icon:'📈', catColor:'#00BCD4', catLabel:'Economics', hot:true },
+    { id:44, cat:'economics', title:'Will Ethiopia be the fastest growing African economy in 2026?', yes:67, no:33, vol:'$58.4K', closes:'Dec 31, 2026', region:'east-africa', thumb:'thumb-economics', icon:'📈', catColor:'#00BCD4', catLabel:'Economics' },
+    { id:45, cat:'economics', title:"Will South Africa's GDP growth rate exceed 2% in 2026?", yes:28, no:72, vol:'$79.1K', closes:'Dec 31, 2026', region:'south-africa', thumb:'thumb-economics', icon:'📈', catColor:'#00BCD4', catLabel:'Economics' },
+    { id:46, cat:'economics', title:'Will any African economy achieve 8%+ GDP growth in 2026?', yes:52, no:48, vol:'$41.7K', closes:'Dec 31, 2026', region:'global', thumb:'thumb-economics', icon:'📈', catColor:'#00BCD4', catLabel:'Economics', hot:true },
+    { id:47, cat:'economics', title:"Will Egypt's annual inflation rate fall below 15% by Q4 2026?", yes:41, no:59, vol:'$66.3K', closes:'Oct 31, 2026', region:'north-africa', thumb:'thumb-economics', icon:'📈', catColor:'#00BCD4', catLabel:'Economics' },
+    { id:48, cat:'economics', title:'Will the AfCFTA boost intra-African trade volume by 20% by end of 2027?', yes:35, no:65, vol:'$87.5K', closes:'Dec 31, 2027', region:'global', thumb:'thumb-economics', icon:'📈', catColor:'#00BCD4', catLabel:'Economics' },
+
+    // ── Population ──────────────────────────────────────────────────
+    { id:49, cat:'population', title:"Will Nigeria's population surpass 230 million by end of 2027?", yes:78, no:22, vol:'$34.6K', closes:'Dec 31, 2027', region:'west-africa', thumb:'thumb-population', icon:'👥', catColor:'#7986CB', catLabel:'Population', hot:true },
+    { id:50, cat:'population', title:"Will Lagos become the world's most populous city by 2035?", yes:62, no:38, vol:'$28.9K', closes:'Dec 31, 2035', region:'west-africa', thumb:'thumb-population', icon:'👥', catColor:'#7986CB', catLabel:'Population' },
+    { id:51, cat:'population', title:"Will Africa's total population reach 1.6 billion before 2030?", yes:71, no:29, vol:'$19.2K', closes:'Dec 31, 2029', region:'global', thumb:'thumb-population', icon:'👥', catColor:'#7986CB', catLabel:'Population' },
+    { id:52, cat:'population', title:"Will East Africa's population growth outpace West Africa's in 2026–2027?", yes:45, no:55, vol:'$11.8K', closes:'Dec 31, 2027', region:'east-africa', thumb:'thumb-population', icon:'👥', catColor:'#7986CB', catLabel:'Population' },
+  ];
+
+  let currentCat = 'all', currentSort = 'trending', searchQuery = '';
+  let displayCount = 12;
+
+  function getFilteredMarkets() {
+    let list = [...allMarkets];
+    if (currentCat !== 'all') list = list.filter(m => m.cat === currentCat);
+    if (searchQuery) list = list.filter(m => m.title.toLowerCase().includes(searchQuery.toLowerCase()));
+
+    const regionFilter = document.getElementById('region-filter').value;
+    if (regionFilter) list = list.filter(m => m.region === regionFilter);
+
+    if (currentSort === 'trending') list.sort((a,b) => (b.hot ? 1 : 0) - (a.hot ? 1 : 0));
+    if (currentSort === 'volume') list.sort((a,b) => parseFloat(b.vol.replace(/[$K,M]/g,'')) - parseFloat(a.vol.replace(/[$K,M]/g,'')));
+    if (currentSort === 'new') list = list.reverse();
+
+    return list;
+  }
+
+  function renderMarket(m) {
+    const yesColor = m.cat === 'elections' ? '#D9A441' : m.cat === 'music' ? '#9B59B6' : m.cat === 'celebs' ? '#FF9F43' : m.cat === 'politics' ? '#E74C3C' : m.cat === 'crypto' ? '#F7931A' : '#04C2C9';
+    return `
+    <article class="market-card fade-in" role="listitem" onclick="location.href='market-detail.html?id=${m.id}'" data-cat="${m.cat}">
+      <div class="${m.thumb} h-36 relative flex items-center justify-center">
+        <span style="font-size:3rem; opacity:.25;">${m.icon}</span>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0E2340]/80 to-transparent"></div>
+        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:${m.catColor}22; color:${m.catColor}; border:1px solid ${m.catColor}44;">${m.catLabel}</span>
+        ${m.hot ? `<span class="absolute top-3 right-8 px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(255,79,109,0.15); color:#FF4F6D; border:1px solid rgba(255,79,109,0.3);">🔥 Hot</span>` : ''}
+        <span class="absolute bottom-2 right-3 text-xs" style="color:#8B9CB3;">${m.closes}</span>
+      </div>
+      <div class="p-4">
+        <h3 class="text-sm font-semibold leading-snug mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">${m.title}</h3>
+        <div class="prob-bar mb-1.5"><div class="prob-fill" style="width:${m.yes}%; background:linear-gradient(90deg,${yesColor},${yesColor}99);"></div></div>
+        <div class="flex justify-between text-xs mb-4">
+          <span style="color:${yesColor}; font-weight:700;">${m.yes}% YES</span>
+          <span style="color:#FF4F6D; font-weight:600;">${m.no}% NO</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs text-muted">Vol: <strong class="text-snow/70">${m.vol}</strong></span>
+          <div class="flex gap-2">
+            <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:${yesColor}1A; color:${yesColor}; border:1px solid ${yesColor}44; transition:background .15s;">YES</button>
+            <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,.1); color:#FF4F6D; border:1px solid rgba(255,79,109,.25); transition:background .15s;">NO</button>
+          </div>
+        </div>
+      </div>
+    </article>`;
+  }
+
+  function renderAll() {
+    const filtered = getFilteredMarkets();
+    const toShow = filtered.slice(0, displayCount);
+    const grid = document.getElementById('markets-grid');
+    grid.innerHTML = toShow.map(renderMarket).join('');
+    document.getElementById('results-count').textContent = filtered.length;
+    document.getElementById('load-more').style.display = filtered.length > displayCount ? 'inline-block' : 'none';
+  }
+
+  function loadMore() { displayCount += 12; renderAll(); }
+
+  // Category filters
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      currentCat = pill.dataset.cat;
+      displayCount = 12;
+      renderAll();
+    });
+  });
+
+  // Sort buttons
+  document.querySelectorAll('.sort-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.sort-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSort = btn.dataset.sort;
+      renderAll();
+    });
+  });
+
+  // Search
+  let searchTimeout;
+  document.getElementById('search-input').addEventListener('input', e => {
+    clearTimeout(searchTimeout);
+    searchTimeout = setTimeout(() => { searchQuery = e.target.value; displayCount = 12; renderAll(); }, 200);
+  });
+
+  // Region filter
+  document.getElementById('region-filter').addEventListener('change', () => { displayCount = 12; renderAll(); });
+
+  // Mobile menu
+  document.getElementById('menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+
+  renderAll();
+</script>
+</body>
+</html>

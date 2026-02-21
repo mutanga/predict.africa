@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Puppeteer browser cache
+.local-chromium/
+
+# Temporary screenshots (local dev only)
+temporary screenshots/
+
+# Environment & secrets
+.env
+.env.local
+.env.*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor
+.vscode/
+.idea/
+
+# Logs
+*.log
+npm-debug.log*

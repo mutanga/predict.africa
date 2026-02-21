@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1A2F" />
+  <meta name="description" content="Africa's Home of Prediction Markets. Predict football, elections, music, and more. Use stablecoins or local payments. Win when you're right." />
+  <meta name="keywords" content="prediction markets, Africa, football, elections, crypto, stablecoins, M-Pesa, Paystack" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="PredictAfrica — Africa on the Move" />
+  <meta property="og:description" content="Africa's Home of Prediction Markets. Predict sports, politics, music and more." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://predict.africa" />
+  <meta property="og:image" content="https://predict.africa/og-image.png" />
+  <meta property="og:site_name" content="PredictAfrica" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@PredictAfrica" />
+  <meta name="twitter:title" content="PredictAfrica — Africa on the Move" />
+  <meta name="twitter:description" content="Africa's Home of Prediction Markets." />
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/Predict.Africa.png" />
+  <link rel="icon" type="image/png" href="/Predict.Africa.png" />
+  <link rel="canonical" href="https://predict.africa" />
+
+  <title>PredictAfrica — Africa's Home of Prediction Markets</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A1A2F',
+            surface: '#0E2340',
+            elevated: '#132A4A',
+            teal: { DEFAULT: '#04C2C9', dark: '#028F94', light: '#3DD6DC' },
+            gold: { DEFAULT: '#D9A441', dark: '#B8832A', light: '#E8BC6A' },
+            snow: '#F6F8F9',
+            muted: '#8B9CB3',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          letterSpacing: { tightest: '-0.04em', tighter: '-0.03em' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0A1A2F;
+      color: #F6F8F9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Noise grain overlay */
+    .grain::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+      opacity: 0.035;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Hero gradient background */
+    .hero-bg {
+      background-color: #0A1A2F;
+      background-image:
+        radial-gradient(ellipse 90% 55% at 80% 10%, rgba(4,194,201,0.14) 0%, transparent 60%),
+        radial-gradient(ellipse 70% 45% at 10% 90%, rgba(217,164,65,0.09) 0%, transparent 55%),
+        radial-gradient(ellipse 50% 35% at 50% 50%, rgba(4,194,201,0.04) 0%, transparent 70%);
+    }
+
+    /* Grid lines on hero */
+    .grid-lines {
+      background-image:
+        linear-gradient(rgba(4,194,201,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(4,194,201,0.06) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    /* Gradient text */
+    .text-gradient {
+      background: linear-gradient(135deg, #04C2C9 0%, #3DD6DC 40%, #D9A441 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Navbar glass */
+    .nav-glass {
+      background: rgba(10, 26, 47, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(4,194,201,0.1);
+    }
+
+    /* Cards */
+    .market-card {
+      background: #0E2340;
+      border: 1px solid rgba(4,194,201,0.12);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+      cursor: pointer;
+    }
+    .market-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 40px rgba(4,194,201,0.12), 0 4px 16px rgba(0,0,0,0.4);
+      border-color: rgba(4,194,201,0.28);
+    }
+
+    .feature-card {
+      background: #0E2340;
+      border: 1px solid rgba(4,194,201,0.1);
+      border-radius: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .feature-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(4,194,201,0.25);
+      box-shadow: 0 8px 28px rgba(4,194,201,0.09);
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #04C2C9, #028F94);
+      color: #0A1A2F;
+      font-weight: 700;
+      border-radius: 10px;
+      padding: 12px 28px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 4px 20px rgba(4,194,201,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(4,194,201,0.4); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-outline {
+      background: transparent;
+      color: #F6F8F9;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 11px 28px;
+      border: 1.5px solid rgba(246,248,249,0.25);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-outline:hover { border-color: rgba(246,248,249,0.5); background: rgba(246,248,249,0.05); transform: translateY(-2px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: #8B9CB3;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 8px;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .btn-ghost:hover { color: #F6F8F9; background: rgba(255,255,255,0.05); }
+
+    /* Category filter pills */
+    .cat-pill {
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border: 1.5px solid rgba(4,194,201,0.2);
+      color: #8B9CB3;
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .cat-pill:hover { color: #F6F8F9; border-color: rgba(4,194,201,0.4); }
+    .cat-pill.active { background: #04C2C9; color: #0A1A2F; border-color: #04C2C9; }
+
+    /* Yes/No probability bar */
+    .prob-bar { height: 4px; background: rgba(139,156,179,0.2); border-radius: 999px; overflow: hidden; }
+    .prob-fill { height: 100%; border-radius: 999px; transition: width 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+
+    /* Step connector */
+    .step-line { position: absolute; top: 24px; left: calc(50% + 32px); right: calc(-50% + 32px); height: 1px; background: linear-gradient(90deg, rgba(4,194,201,0.4), rgba(4,194,201,0.1)); }
+
+    /* Stat card */
+    .stat-card { background: rgba(4,194,201,0.06); border: 1px solid rgba(4,194,201,0.12); border-radius: 12px; }
+
+    /* Leaderboard row */
+    .lb-row { border-bottom: 1px solid rgba(19,42,74,1); transition: background 0.15s ease; }
+    .lb-row:hover { background: rgba(4,194,201,0.05); }
+
+    /* Partner logo box */
+    .partner-box {
+      background: #0E2340;
+      border: 1px solid rgba(4,194,201,0.1);
+      border-radius: 10px;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .partner-box:hover { border-color: rgba(4,194,201,0.3); transform: translateY(-2px); }
+
+    /* CTA section gradient */
+    .cta-bg {
+      background: linear-gradient(135deg, #04C2C9 0%, #028F94 40%, #0A1A2F 100%);
+    }
+
+    /* Footer */
+    .footer-link { color: #8B9CB3; font-size: 0.875rem; transition: color 0.15s ease; }
+    .footer-link:hover { color: #F6F8F9; }
+
+    /* Scroll animations */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0A1A2F; }
+    ::-webkit-scrollbar-thumb { background: rgba(4,194,201,0.3); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(4,194,201,0.5); }
+
+    /* Mobile menu */
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+
+    /* Live pulse dot */
+    .pulse-dot {
+      width: 8px; height: 8px;
+      background: #04C2C9;
+      border-radius: 50%;
+      display: inline-block;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(4,194,201,0.5); }
+      50% { box-shadow: 0 0 0 6px rgba(4,194,201,0); }
+    }
+
+    /* Float animation for hero cards */
+    @keyframes floatY {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .float-anim { animation: floatY 5s ease-in-out infinite; }
+    .float-anim-2 { animation: floatY 6.5s ease-in-out infinite 1.2s; }
+
+    /* Badge */
+    .badge-live {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      background: rgba(4,194,201,0.1);
+      border: 1px solid rgba(4,194,201,0.3);
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #04C2C9;
+      letter-spacing: 0.02em;
+    }
+
+    /* Number counter */
+    .counter { font-family: 'Montserrat', sans-serif; font-weight: 800; }
+
+    /* Thumbnail gradients per category */
+    .thumb-football  { background: linear-gradient(135deg, #0B2E14, #173D1E); }
+    .thumb-elections { background: linear-gradient(135deg, #2B1A05, #3A2608); }
+    .thumb-music     { background: linear-gradient(135deg, #1A0B28, #271440); }
+    .thumb-sports    { background: linear-gradient(135deg, #062028, #0A2E38); }
+    .thumb-politics  { background: linear-gradient(135deg, #280A0A, #381414); }
+    .thumb-celebs    { background: linear-gradient(135deg, #271500, #3A2000); }
+
+    @media (max-width: 640px) {
+      .hero-headline { font-size: 2.5rem !important; }
+      .hide-mobile { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ NAVBAR -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 nav-glass">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <!-- Logo -->
+    <a href="/" class="flex items-center gap-2 flex-shrink-0" aria-label="PredictAfrica Home">
+      <img src="./Predict.Africa.png" alt="PredictAfrica" class="h-9 w-auto" />
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex items-center gap-1">
+      <a href="markets.html" class="btn-ghost text-sm">Markets</a>
+      <a href="create-market.html" class="btn-ghost text-sm">Create</a>
+      <a href="leaderboard.html" class="btn-ghost text-sm">Leaderboard</a>
+      <a href="blog.html" class="btn-ghost text-sm">Blog</a>
+      <a href="help.html" class="btn-ghost text-sm">Help</a>
+    </div>
+
+    <!-- Auth CTAs -->
+    <div class="hidden md:flex items-center gap-3">
+      <a href="auth.html" class="btn-ghost text-sm">Sign In</a>
+      <a href="auth.html#signup" class="btn-primary text-sm px-5 py-2.5">
+        Get Started
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Mobile hamburger -->
+    <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/5 transition-colors" aria-label="Toggle menu" aria-expanded="false">
+      <svg id="menu-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      <svg id="menu-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="nav-glass border-t border-white/5 px-4 py-4 space-y-1">
+    <a href="markets.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-snow/80 hover:text-snow hover:bg-white/5 transition-colors">Markets</a>
+    <a href="create-market.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-snow/80 hover:text-snow hover:bg-white/5 transition-colors">Create Market</a>
+    <a href="leaderboard.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-snow/80 hover:text-snow hover:bg-white/5 transition-colors">Leaderboard</a>
+    <a href="blog.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-snow/80 hover:text-snow hover:bg-white/5 transition-colors">Blog</a>
+    <a href="help.html" class="block px-3 py-2.5 rounded-lg text-sm font-medium text-snow/80 hover:text-snow hover:bg-white/5 transition-colors">Help Center</a>
+    <div class="pt-3 flex flex-col gap-2">
+      <a href="auth.html" class="btn-outline text-sm w-full justify-center py-2.5">Sign In</a>
+      <a href="auth.html#signup" class="btn-primary text-sm w-full justify-center py-2.5">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════════════════ HERO -->
+<section class="hero-bg grid-lines grain relative min-h-screen flex items-center pt-16" aria-label="Hero">
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full py-20 lg:py-28">
+    <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: Copy -->
+      <div>
+        <div class="badge-live mb-6">
+          <span class="pulse-dot"></span>
+          LIVE — Markets open now
+        </div>
+
+        <h1 class="font-display font-black leading-none mb-6 hero-headline" style="font-size:clamp(2.5rem,6vw,4.25rem); letter-spacing:-0.03em;">
+          Africa's Home of<br />
+          <span class="text-gradient">Prediction Markets</span>
+        </h1>
+
+        <p class="text-muted text-lg leading-relaxed mb-8 max-w-lg" style="line-height:1.75;">
+          Predict football, elections, music, and more.<br class="hide-mobile" />
+          Use stablecoins or local payments. <strong class="text-snow/80">Win when you're right.</strong>
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3 mb-12">
+          <a href="markets.html" class="btn-primary text-base px-8 py-3.5">
+            Explore Markets
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="create-market.html" class="btn-outline text-base px-8 py-3.5">
+            Create a Market
+          </a>
+        </div>
+
+        <!-- Stats row -->
+        <div class="flex flex-wrap gap-x-8 gap-y-4">
+          <div>
+            <div class="font-display font-black text-2xl text-snow counter" data-target="8400">8,400+</div>
+            <div class="text-xs text-muted font-medium uppercase tracking-wider mt-0.5">Active Markets</div>
+          </div>
+          <div class="w-px bg-white/10 self-stretch hide-mobile"></div>
+          <div>
+            <div class="font-display font-black text-2xl text-snow">$1.2M</div>
+            <div class="text-xs text-muted font-medium uppercase tracking-wider mt-0.5">Total Volume</div>
+          </div>
+          <div class="w-px bg-white/10 self-stretch hide-mobile"></div>
+          <div>
+            <div class="font-display font-black text-2xl text-snow counter" data-target="24000">24K</div>
+            <div class="text-xs text-muted font-medium uppercase tracking-wider mt-0.5">Predictors</div>
+          </div>
+          <div class="w-px bg-white/10 self-stretch hide-mobile"></div>
+          <div>
+            <div class="font-display font-black text-2xl" style="color:#D9A441;">97.4%</div>
+            <div class="text-xs text-muted font-medium uppercase tracking-wider mt-0.5">Payout Success</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Featured market cards (decorative) -->
+      <div class="hidden lg:block relative h-[480px]">
+        <!-- Card 1 (back) -->
+        <div class="market-card absolute w-64 left-16 top-4 float-anim-2" style="transform:rotate(-4deg); opacity:0.7;">
+          <div class="thumb-football h-28 flex items-center justify-center">
+            <span style="font-size:2.5rem; opacity:0.5;">⚽</span>
+          </div>
+          <div class="p-3">
+            <div class="text-xs font-semibold text-green-400 mb-1">Football</div>
+            <p class="text-xs font-medium text-snow/80 leading-snug">Will AFCON 2026 see a new champion?</p>
+            <div class="flex justify-between text-xs mt-2">
+              <span style="color:#04C2C9; font-weight:700;">62% YES</span>
+              <span class="text-muted">Vol $31K</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2 (main, front) -->
+        <div class="market-card absolute w-72 right-4 top-16 float-anim z-10" style="box-shadow: 0 20px 60px rgba(4,194,201,0.2), 0 8px 24px rgba(0,0,0,0.5);">
+          <div class="thumb-elections h-32 flex items-center justify-center relative overflow-hidden">
+            <span style="font-size:3rem; opacity:0.4;">🗳️</span>
+            <span class="absolute top-3 left-3 px-2 py-0.5 rounded-full text-xs font-semibold" style="background:rgba(217,164,65,0.15); color:#D9A441; border:1px solid rgba(217,164,65,0.3);">Elections</span>
+          </div>
+          <div class="p-4">
+            <p class="text-sm font-semibold text-snow leading-snug mb-3">Will Kenya hold presidential elections on schedule in 2027?</p>
+            <div class="prob-bar mb-1.5">
+              <div class="prob-fill" style="width:78%; background: linear-gradient(90deg, #04C2C9, #3DD6DC);"></div>
+            </div>
+            <div class="flex justify-between text-xs mb-3">
+              <span style="color:#04C2C9; font-weight:700;">78% YES</span>
+              <span style="color:#FF4F6D; font-weight:600;">22% NO</span>
+            </div>
+            <div class="flex gap-2">
+              <button class="flex-1 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(4,194,201,0.12); color:#04C2C9; border:1px solid rgba(4,194,201,0.25);">Buy YES</button>
+              <button class="flex-1 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,0.1); color:#FF4F6D; border:1px solid rgba(255,79,109,0.25);">Buy NO</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3 (music) -->
+        <div class="market-card absolute w-60 left-8 bottom-16 float-anim" style="transform:rotate(2deg); opacity:0.75; animation-delay: 0.8s;">
+          <div class="thumb-music h-24 flex items-center justify-center">
+            <span style="font-size:2rem; opacity:0.5;">🎵</span>
+          </div>
+          <div class="p-3">
+            <div class="text-xs font-semibold mb-1" style="color:#9B59B6;">Music</div>
+            <p class="text-xs font-medium text-snow/80 leading-snug">Will Burna Boy win a Grammy in 2026?</p>
+            <div class="flex justify-between text-xs mt-2">
+              <span style="color:#04C2C9; font-weight:700;">44% YES</span>
+              <span class="text-muted">Vol $27K</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scroll indicator -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 text-muted flex flex-col items-center gap-2 animate-bounce z-10">
+    <span class="text-xs font-medium uppercase tracking-widest">Scroll</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ LIVE MARKETS -->
+<section id="markets" class="py-20" aria-label="Live Markets">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <!-- Header -->
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 fade-up">
+      <div>
+        <div class="badge-live mb-3"><span class="pulse-dot"></span> Live Markets</div>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl" style="letter-spacing:-0.02em;">Trending Now</h2>
+      </div>
+      <a href="markets.html" class="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style="color:#04C2C9;">
+        View all markets
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <!-- Category filter pills -->
+    <div class="flex gap-2 overflow-x-auto pb-3 mb-8 hide-scrollbar fade-up" style="scrollbar-width:none;">
+      <button class="cat-pill active" data-cat="all">All</button>
+      <button class="cat-pill" data-cat="football">⚽ Football</button>
+      <button class="cat-pill" data-cat="elections">🗳️ Elections</button>
+      <button class="cat-pill" data-cat="sports">🏃 Sports</button>
+      <button class="cat-pill" data-cat="music">🎵 Music</button>
+      <button class="cat-pill" data-cat="politics">🏛️ Politics</button>
+      <button class="cat-pill" data-cat="celebs">⭐ Celebs</button>
+    </div>
+
+    <!-- Markets grid -->
+    <div id="markets-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <!-- Card: Football -->
+      <article class="market-card fade-up" data-cat="football" onclick="location.href='market-detail.html?id=1'">
+        <div class="thumb-football h-36 relative flex items-center justify-center">
+          <span style="font-size:3.5rem; opacity:0.3;">⚽</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:rgba(46,204,113,0.15); color:#2ECC71; border:1px solid rgba(46,204,113,0.3);">Football</span>
+          <span class="absolute top-3 right-3 px-2 py-1 rounded-full text-xs text-muted" style="background:rgba(0,0,0,0.4);">Jun 15, 2026</span>
+        </div>
+        <div class="p-4">
+          <h3 class="text-sm font-semibold leading-snug mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Will Nigeria qualify for the 2026 FIFA World Cup?</h3>
+          <div class="prob-bar mb-1.5"><div class="prob-fill" style="width:67%; background:linear-gradient(90deg,#04C2C9,#3DD6DC);"></div></div>
+          <div class="flex justify-between text-xs mb-4">
+            <span style="color:#04C2C9; font-weight:700;">67% YES</span>
+            <span style="color:#FF4F6D; font-weight:600;">33% NO</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-muted">Vol: <strong class="text-snow/70">$48.2K</strong></span>
+            <div class="flex gap-2">
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(4,194,201,0.12); color:#04C2C9; border:1px solid rgba(4,194,201,0.25); transition:background .15s;">Buy YES</button>
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,0.1); color:#FF4F6D; border:1px solid rgba(255,79,109,0.25); transition:background .15s;">Buy NO</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Elections -->
+      <article class="market-card fade-up" data-cat="elections" style="transition-delay:0.05s;" onclick="location.href='market-detail.html?id=2'">
+        <div class="thumb-elections h-36 relative flex items-center justify-center">
+          <span style="font-size:3.5rem; opacity:0.3;">🗳️</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:rgba(217,164,65,0.15); color:#D9A441; border:1px solid rgba(217,164,65,0.3);">Elections</span>
+          <span class="absolute top-3 right-3 px-2 py-1 rounded-full text-xs text-muted" style="background:rgba(0,0,0,0.4);">Dec 31, 2027</span>
+        </div>
+        <div class="p-4">
+          <h3 class="text-sm font-semibold leading-snug mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Will Bola Tinubu complete his first presidential term?</h3>
+          <div class="prob-bar mb-1.5"><div class="prob-fill" style="width:78%; background:linear-gradient(90deg,#D9A441,#E8BC6A);"></div></div>
+          <div class="flex justify-between text-xs mb-4">
+            <span style="color:#D9A441; font-weight:700;">78% YES</span>
+            <span style="color:#FF4F6D; font-weight:600;">22% NO</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-muted">Vol: <strong class="text-snow/70">$124.5K</strong></span>
+            <div class="flex gap-2">
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(217,164,65,0.12); color:#D9A441; border:1px solid rgba(217,164,65,0.3);">Buy YES</button>
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,0.1); color:#FF4F6D; border:1px solid rgba(255,79,109,0.25);">Buy NO</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Music -->
+      <article class="market-card fade-up" data-cat="music" style="transition-delay:0.1s;" onclick="location.href='market-detail.html?id=3'">
+        <div class="thumb-music h-36 relative flex items-center justify-center">
+          <span style="font-size:3.5rem; opacity:0.3;">🎵</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:rgba(155,89,182,0.15); color:#9B59B6; border:1px solid rgba(155,89,182,0.3);">Music</span>
+          <span class="absolute top-3 right-3 px-2 py-1 rounded-full text-xs text-muted" style="background:rgba(0,0,0,0.4);">Feb 1, 2026</span>
+        </div>
+        <div class="p-4">
+          <h3 class="text-sm font-semibold leading-snug mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Will Burna Boy win a Grammy Award in 2026?</h3>
+          <div class="prob-bar mb-1.5"><div class="prob-fill" style="width:44%; background:linear-gradient(90deg,#9B59B6,#B77FCC);"></div></div>
+          <div class="flex justify-between text-xs mb-4">
+            <span style="color:#9B59B6; font-weight:700;">44% YES</span>
+            <span style="color:#FF4F6D; font-weight:600;">56% NO</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-muted">Vol: <strong class="text-snow/70">$31.8K</strong></span>
+            <div class="flex gap-2">
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(155,89,182,0.12); color:#9B59B6; border:1px solid rgba(155,89,182,0.3);">Buy YES</button>
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,0.1); color:#FF4F6D; border:1px solid rgba(255,79,109,0.25);">Buy NO</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Sports -->
+      <article class="market-card fade-up" data-cat="sports" style="transition-delay:0.15s;" onclick="location.href='market-detail.html?id=4'">
+        <div class="thumb-sports h-36 relative flex items-center justify-center">
+          <span style="font-size:3.5rem; opacity:0.3;">🏃</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:rgba(4,194,201,0.12); color:#04C2C9; border:1px solid rgba(4,194,201,0.25);">Sports</span>
+          <span class="absolute top-3 right-3 px-2 py-1 rounded-full text-xs text-muted" style="background:rgba(0,0,0,0.4);">Aug 10, 2028</span>
+        </div>
+        <div class="p-4">
+          <h3 class="text-sm font-semibold leading-snug mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Will Kenya win 5+ gold medals at the 2028 Olympics?</h3>
+          <div class="prob-bar mb-1.5"><div class="prob-fill" style="width:56%; background:linear-gradient(90deg,#04C2C9,#3DD6DC);"></div></div>
+          <div class="flex justify-between text-xs mb-4">
+            <span style="color:#04C2C9; font-weight:700;">56% YES</span>
+            <span style="color:#FF4F6D; font-weight:600;">44% NO</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-muted">Vol: <strong class="text-snow/70">$19.3K</strong></span>
+            <div class="flex gap-2">
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(4,194,201,0.12); color:#04C2C9; border:1px solid rgba(4,194,201,0.25);">Buy YES</button>
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,0.1); color:#FF4F6D; border:1px solid rgba(255,79,109,0.25);">Buy NO</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Politics -->
+      <article class="market-card fade-up" data-cat="politics" style="transition-delay:0.2s;" onclick="location.href='market-detail.html?id=5'">
+        <div class="thumb-politics h-36 relative flex items-center justify-center">
+          <span style="font-size:3.5rem; opacity:0.3;">🏛️</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:rgba(231,76,60,0.12); color:#E74C3C; border:1px solid rgba(231,76,60,0.3);">Politics</span>
+          <span class="absolute top-3 right-3 px-2 py-1 rounded-full text-xs text-muted" style="background:rgba(0,0,0,0.4);">Mar 1, 2027</span>
+        </div>
+        <div class="p-4">
+          <h3 class="text-sm font-semibold leading-snug mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Will South Africa hold snap elections before 2027?</h3>
+          <div class="prob-bar mb-1.5"><div class="prob-fill" style="width:23%; background:linear-gradient(90deg,#E74C3C,#EC7063);"></div></div>
+          <div class="flex justify-between text-xs mb-4">
+            <span style="color:#E74C3C; font-weight:700;">23% YES</span>
+            <span style="color:#FF4F6D; font-weight:600;">77% NO</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-muted">Vol: <strong class="text-snow/70">$67.4K</strong></span>
+            <div class="flex gap-2">
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(231,76,60,0.12); color:#E74C3C; border:1px solid rgba(231,76,60,0.25);">Buy YES</button>
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,0.1); color:#FF4F6D; border:1px solid rgba(255,79,109,0.25);">Buy NO</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card: Celebs -->
+      <article class="market-card fade-up" data-cat="celebs" style="transition-delay:0.25s;" onclick="location.href='market-detail.html?id=6'">
+        <div class="thumb-celebs h-36 relative flex items-center justify-center">
+          <span style="font-size:3.5rem; opacity:0.3;">⭐</span>
+          <div class="absolute inset-0 bg-gradient-to-t from-surface/80 to-transparent"></div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-semibold" style="background:rgba(255,159,67,0.12); color:#FF9F43; border:1px solid rgba(255,159,67,0.3);">Celebs</span>
+          <span class="absolute top-3 right-3 px-2 py-1 rounded-full text-xs text-muted" style="background:rgba(0,0,0,0.4);">Jul 1, 2026</span>
+        </div>
+        <div class="p-4">
+          <h3 class="text-sm font-semibold leading-snug mb-3" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">Will Wizkid release a new album before July 2026?</h3>
+          <div class="prob-bar mb-1.5"><div class="prob-fill" style="width:82%; background:linear-gradient(90deg,#FF9F43,#FFBA76);"></div></div>
+          <div class="flex justify-between text-xs mb-4">
+            <span style="color:#FF9F43; font-weight:700;">82% YES</span>
+            <span style="color:#FF4F6D; font-weight:600;">18% NO</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-muted">Vol: <strong class="text-snow/70">$27.6K</strong></span>
+            <div class="flex gap-2">
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,159,67,0.12); color:#FF9F43; border:1px solid rgba(255,159,67,0.3);">Buy YES</button>
+              <button onclick="event.stopPropagation()" class="px-3 py-1.5 rounded-lg text-xs font-bold" style="background:rgba(255,79,109,0.1); color:#FF4F6D; border:1px solid rgba(255,79,109,0.25);">Buy NO</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <!-- View all -->
+    <div class="text-center mt-10 fade-up">
+      <a href="markets.html" class="btn-outline px-8 py-3 text-sm">
+        Explore All Markets
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ FEATURES -->
+<section id="features" class="py-20" style="background: linear-gradient(180deg, #0A1A2F 0%, #0B1E35 100%);" aria-label="Features">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <div class="text-center mb-14 fade-up">
+      <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#04C2C9;">Why PredictAfrica</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl" style="letter-spacing:-0.02em;">Built for Africa.<br class="sm:hidden" /> Powered by the World.</h2>
+      <p class="text-muted mt-4 max-w-xl mx-auto leading-relaxed">The only prediction platform that combines on-chain transparency with local payment rails — because your phone should be your wallet.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+      <div class="feature-card p-6 fade-up">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:rgba(4,194,201,0.1);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#04C2C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Trusted Stablecoins</h3>
+        <p class="text-muted text-sm leading-relaxed">Stake and win in USDC, USDT, and DAI. Your funds stay stable regardless of market volatility.</p>
+      </div>
+
+      <div class="feature-card p-6 fade-up" style="transition-delay:0.07s;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:rgba(217,164,65,0.1);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Local Payments</h3>
+        <p class="text-muted text-sm leading-relaxed">Deposit and withdraw via M-Pesa, Paystack, and Flutterwave. No crypto required to get started.</p>
+      </div>
+
+      <div class="feature-card p-6 fade-up" style="transition-delay:0.14s;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:rgba(46,204,113,0.1);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">On-Chain Verification</h3>
+        <p class="text-muted text-sm leading-relaxed">Every market, every trade, every payout is recorded on-chain. Transparent, tamper-proof, forever.</p>
+      </div>
+
+      <div class="feature-card p-6 fade-up" style="transition-delay:0.21s;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:rgba(155,89,182,0.1);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#9B59B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Fast Payouts</h3>
+        <p class="text-muted text-sm leading-relaxed">Markets resolve within hours of the outcome. Winnings land in your wallet instantly — no waiting.</p>
+      </div>
+
+      <div class="feature-card p-6 fade-up" style="transition-delay:0.28s;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:rgba(231,76,60,0.1);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#E74C3C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Community Leaderboard</h3>
+        <p class="text-muted text-sm leading-relaxed">Earn reputation, badges, and referral rewards. Compete with Africa's sharpest minds.</p>
+      </div>
+
+      <div class="feature-card p-6 fade-up" style="transition-delay:0.35s;">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4" style="background:rgba(255,159,67,0.1);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FF9F43" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        </div>
+        <h3 class="font-display font-bold text-lg mb-2">Real-Time Data</h3>
+        <p class="text-muted text-sm leading-relaxed">Live probability charts, order books, and trade feeds powered by Chainlink oracles and community data.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ HOW IT WORKS -->
+<section id="how-it-works" class="py-20" aria-label="How it works">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-14 fade-up">
+      <p class="text-xs font-semibold uppercase tracking-widest mb-3" style="color:#D9A441;">Simple Process</p>
+      <h2 class="font-display font-extrabold text-3xl sm:text-4xl" style="letter-spacing:-0.02em;">Start in 4 Easy Steps</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+      <div class="relative text-center fade-up">
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 relative" style="background: linear-gradient(135deg, rgba(4,194,201,0.15), rgba(4,194,201,0.05)); border: 1.5px solid rgba(4,194,201,0.25);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#04C2C9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#04C2C9; color:#0A1A2F;">1</span>
+        </div>
+        <h3 class="font-display font-bold text-base mb-2">Connect</h3>
+        <p class="text-muted text-sm leading-relaxed">Sign up with email, phone, or connect your crypto wallet. No complicated setup.</p>
+      </div>
+
+      <div class="relative text-center fade-up" style="transition-delay:0.08s;">
+        <div class="hidden lg:block absolute top-8 left-0 right-1/2 h-px" style="background: linear-gradient(90deg, transparent, rgba(4,194,201,0.3));"></div>
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 relative" style="background: linear-gradient(135deg, rgba(217,164,65,0.15), rgba(217,164,65,0.05)); border: 1.5px solid rgba(217,164,65,0.25);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#D9A441; color:#0A1A2F;">2</span>
+        </div>
+        <h3 class="font-display font-bold text-base mb-2">Browse Markets</h3>
+        <p class="text-muted text-sm leading-relaxed">Filter by category, region, or closing date. Find markets that match your knowledge.</p>
+      </div>
+
+      <div class="relative text-center fade-up" style="transition-delay:0.16s;">
+        <div class="hidden lg:block absolute top-8 left-0 right-1/2 h-px" style="background: linear-gradient(90deg, transparent, rgba(4,194,201,0.3));"></div>
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 relative" style="background: linear-gradient(135deg, rgba(46,204,113,0.15), rgba(46,204,113,0.05)); border: 1.5px solid rgba(46,204,113,0.25);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#2ECC71; color:#0A1A2F;">3</span>
+        </div>
+        <h3 class="font-display font-bold text-base mb-2">Predict</h3>
+        <p class="text-muted text-sm leading-relaxed">Place your position — YES or NO — using stablecoins, M-Pesa, Paystack, or Flutterwave.</p>
+      </div>
+
+      <div class="relative text-center fade-up" style="transition-delay:0.24s;">
+        <div class="hidden lg:block absolute top-8 left-0 right-1/2 h-px" style="background: linear-gradient(90deg, transparent, rgba(4,194,201,0.3));"></div>
+        <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5 relative" style="background: linear-gradient(135deg, rgba(217,164,65,0.15), rgba(217,164,65,0.05)); border: 1.5px solid rgba(217,164,65,0.25);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+          <span class="absolute -top-2 -right-2 w-6 h-6 rounded-full text-xs font-black flex items-center justify-center" style="background:#D9A441; color:#0A1A2F;">4</span>
+        </div>
+        <h3 class="font-display font-bold text-base mb-2">Win</h3>
+        <p class="text-muted text-sm leading-relaxed">When you're right, winnings are paid out instantly. No delays, no gatekeepers.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ STATS BAND -->
+<div class="py-16 fade-up" style="background: rgba(4,194,201,0.04); border-top: 1px solid rgba(4,194,201,0.08); border-bottom: 1px solid rgba(4,194,201,0.08);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+    <div>
+      <div class="font-display font-black text-4xl mb-1" style="color:#04C2C9;" data-count="8400" data-suffix="+">8,400+</div>
+      <div class="text-xs text-muted uppercase tracking-widest font-medium">Active Markets</div>
+    </div>
+    <div>
+      <div class="font-display font-black text-4xl mb-1" style="color:#D9A441;">$1.2M</div>
+      <div class="text-xs text-muted uppercase tracking-widest font-medium">Total Volume</div>
+    </div>
+    <div>
+      <div class="font-display font-black text-4xl mb-1" style="color:#04C2C9;" data-count="24000" data-suffix="K">24K</div>
+      <div class="text-xs text-muted uppercase tracking-widest font-medium">Predictors</div>
+    </div>
+    <div>
+      <div class="font-display font-black text-4xl mb-1" style="color:#D9A441;">54</div>
+      <div class="text-xs text-muted uppercase tracking-widest font-medium">Countries Reached</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ LEADERBOARD -->
+<section id="leaderboard" class="py-20" aria-label="Leaderboard">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-10 fade-up">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:#D9A441;">Hall of Fame</p>
+        <h2 class="font-display font-extrabold text-3xl sm:text-4xl" style="letter-spacing:-0.02em;">Top Predictors</h2>
+      </div>
+      <a href="leaderboard.html" class="text-sm font-semibold flex items-center gap-1.5 hover:gap-2.5 transition-all" style="color:#04C2C9;">
+        Full leaderboard
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+
+    <div class="rounded-2xl overflow-hidden fade-up" style="border: 1px solid rgba(4,194,201,0.1);">
+      <!-- Header row -->
+      <div class="grid grid-cols-12 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-muted" style="background: #0E2340; border-bottom: 1px solid rgba(4,194,201,0.1);">
+        <div class="col-span-1">#</div>
+        <div class="col-span-5">Predictor</div>
+        <div class="col-span-3 text-right">Profit</div>
+        <div class="col-span-3 text-right">Accuracy</div>
+      </div>
+
+      <!-- Rows -->
+      <div id="lb-rows">
+        <div class="lb-row grid grid-cols-12 px-5 py-4 items-center" style="background:#0A1A2F;">
+          <div class="col-span-1 font-display font-black" style="color:#D9A441; font-size:1.1rem;">🥇</div>
+          <div class="col-span-5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black" style="background: linear-gradient(135deg,#04C2C9,#028F94); color:#0A1A2F;">O</div>
+            <div>
+              <div class="font-semibold text-sm text-snow">OracleMaster_KE</div>
+              <div class="text-xs text-muted">Kenya</div>
+            </div>
+          </div>
+          <div class="col-span-3 text-right font-display font-bold" style="color:#2ECC71;">+$12,847</div>
+          <div class="col-span-3 text-right">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(46,204,113,0.12); color:#2ECC71;">94%</span>
+          </div>
+        </div>
+        <div class="lb-row grid grid-cols-12 px-5 py-4 items-center" style="background:#0A1A2F;">
+          <div class="col-span-1 font-display font-black" style="color:#8B9CB3; font-size:1.1rem;">🥈</div>
+          <div class="col-span-5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black" style="background: linear-gradient(135deg,#D9A441,#B8832A); color:#0A1A2F;">P</div>
+            <div>
+              <div class="font-semibold text-sm text-snow">PredictorNG</div>
+              <div class="text-xs text-muted">Nigeria</div>
+            </div>
+          </div>
+          <div class="col-span-3 text-right font-display font-bold" style="color:#2ECC71;">+$9,234</div>
+          <div class="col-span-3 text-right">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(46,204,113,0.12); color:#2ECC71;">87%</span>
+          </div>
+        </div>
+        <div class="lb-row grid grid-cols-12 px-5 py-4 items-center" style="background:#0A1A2F;">
+          <div class="col-span-1 font-display font-black" style="color:#CD7F32; font-size:1.1rem;">🥉</div>
+          <div class="col-span-5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black" style="background: linear-gradient(135deg,#9B59B6,#7D3C98); color:#fff;">Z</div>
+            <div>
+              <div class="font-semibold text-sm text-snow">ZAMarketWizard</div>
+              <div class="text-xs text-muted">South Africa</div>
+            </div>
+          </div>
+          <div class="col-span-3 text-right font-display font-bold" style="color:#2ECC71;">+$7,891</div>
+          <div class="col-span-3 text-right">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(46,204,113,0.12); color:#2ECC71;">82%</span>
+          </div>
+        </div>
+        <div class="lb-row grid grid-cols-12 px-5 py-4 items-center" style="background:#0A1A2F;">
+          <div class="col-span-1 font-semibold text-muted">4</div>
+          <div class="col-span-5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black" style="background: linear-gradient(135deg,#2ECC71,#1A8A4A); color:#0A1A2F;">G</div>
+            <div>
+              <div class="font-semibold text-sm text-snow">GhanaGuru</div>
+              <div class="text-xs text-muted">Ghana</div>
+            </div>
+          </div>
+          <div class="col-span-3 text-right font-display font-bold" style="color:#2ECC71;">+$6,123</div>
+          <div class="col-span-3 text-right">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(46,204,113,0.12); color:#2ECC71;">79%</span>
+          </div>
+        </div>
+        <div class="lb-row grid grid-cols-12 px-5 py-4 items-center" style="background:#0A1A2F; border-bottom:none;">
+          <div class="col-span-1 font-semibold text-muted">5</div>
+          <div class="col-span-5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-black" style="background: linear-gradient(135deg,#E74C3C,#A93226); color:#fff;">E</div>
+            <div>
+              <div class="font-semibold text-sm text-snow">EthiopianEdge</div>
+              <div class="text-xs text-muted">Ethiopia</div>
+            </div>
+          </div>
+          <div class="col-span-3 text-right font-display font-bold" style="color:#2ECC71;">+$5,447</div>
+          <div class="col-span-3 text-right">
+            <span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(46,204,113,0.12); color:#2ECC71;">76%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ PARTNERS -->
+<section class="py-16" aria-label="Integrations">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <p class="text-center text-xs font-semibold uppercase tracking-widest text-muted mb-10 fade-up">Powered by</p>
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 fade-up">
+      <div class="partner-box flex-col gap-1">
+        <div class="font-display font-black text-sm" style="color:#4CAF50;">M-Pesa</div>
+        <div class="text-xs text-muted">Mobile Money</div>
+      </div>
+      <div class="partner-box flex-col gap-1">
+        <div class="font-display font-black text-sm" style="color:#00C3FF;">Paystack</div>
+        <div class="text-xs text-muted">Payments</div>
+      </div>
+      <div class="partner-box flex-col gap-1">
+        <div class="font-display font-black text-sm" style="color:#F5A623;">Flutterwave</div>
+        <div class="text-xs text-muted">Payments</div>
+      </div>
+      <div class="partner-box flex-col gap-1">
+        <div class="font-display font-black text-sm" style="color:#375BD2;">Chainlink</div>
+        <div class="text-xs text-muted">Oracle</div>
+      </div>
+      <div class="partner-box flex-col gap-1">
+        <div class="font-display font-black text-sm" style="color:#2775CA;">USDC</div>
+        <div class="text-xs text-muted">Stablecoin</div>
+      </div>
+      <div class="partner-box flex-col gap-1">
+        <div class="font-display font-black text-sm" style="color:#F6851B;">MetaMask</div>
+        <div class="text-xs text-muted">Wallet</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ CTA BANNER -->
+<section class="py-24 relative overflow-hidden fade-up" aria-label="Call to action">
+  <div class="absolute inset-0 cta-bg opacity-10"></div>
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 text-center">
+    <div class="inline-block rounded-2xl px-8 py-14 sm:py-20 w-full" style="background: linear-gradient(135deg, rgba(4,194,201,0.08) 0%, rgba(10,26,47,0.95) 40%, rgba(217,164,65,0.06) 100%); border: 1px solid rgba(4,194,201,0.15);">
+      <p class="text-xs font-semibold uppercase tracking-widest mb-4" style="color:#04C2C9;">Ready to start?</p>
+      <h2 class="font-display font-black text-4xl sm:text-5xl mb-4" style="letter-spacing:-0.03em;">Predict Africa's Future.<br /><span class="text-gradient">Win when you're right.</span></h2>
+      <p class="text-muted text-lg mb-10 max-w-lg mx-auto leading-relaxed">Join 24,000+ predictors across 54 African countries. No crypto experience needed — just your knowledge.</p>
+      <div class="flex flex-col sm:flex-row gap-3 justify-center">
+        <a href="auth.html#signup" class="btn-primary text-base px-10 py-4">
+          Start Predicting Free
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="markets.html" class="btn-outline text-base px-10 py-4">Browse Markets</a>
+      </div>
+      <p class="mt-5 text-xs text-muted">No credit card required · Instant signup · Supports M-Pesa, Paystack, and more</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════════ FOOTER -->
+<footer class="pt-16 pb-8" style="background: #060F1D; border-top: 1px solid rgba(4,194,201,0.08);" aria-label="Footer">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+    <!-- Top grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+
+      <!-- Brand column -->
+      <div class="lg:col-span-2">
+        <a href="/" aria-label="PredictAfrica Home">
+          <img src="./Predict.Africa.png" alt="PredictAfrica" class="h-10 w-auto mb-4" />
+        </a>
+        <p class="text-muted text-sm leading-relaxed mb-5 max-w-xs">Africa's Home of Prediction Markets. Predict, stake, win — with stablecoins or local money.</p>
+        <div class="flex gap-3">
+          <a href="https://twitter.com/PredictAfrica" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08);" aria-label="Twitter">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="text-muted hover:text-snow"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.741l7.732-8.836L2.25 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+          <a href="https://t.me/PredictAfrica" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08);" aria-label="Telegram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="text-muted hover:text-snow"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.941z"/></svg>
+          </a>
+          <a href="https://discord.gg/predictafrica" class="w-9 h-9 rounded-lg flex items-center justify-center transition-colors" style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.08);" aria-label="Discord">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" class="text-muted hover:text-snow"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.003.028.015.054.034.073a19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Platform -->
+      <div>
+        <h4 class="font-display font-bold text-sm text-snow mb-4 uppercase tracking-wider">Platform</h4>
+        <ul class="space-y-3">
+          <li><a href="markets.html" class="footer-link hover:text-snow transition-colors">Markets</a></li>
+          <li><a href="create-market.html" class="footer-link hover:text-snow transition-colors">Create Market</a></li>
+          <li><a href="leaderboard.html" class="footer-link hover:text-snow transition-colors">Leaderboard</a></li>
+          <li><a href="wallet.html" class="footer-link hover:text-snow transition-colors">Wallet</a></li>
+          <li><a href="profile.html" class="footer-link hover:text-snow transition-colors">Profile</a></li>
+        </ul>
+      </div>
+
+      <!-- Resources -->
+      <div>
+        <h4 class="font-display font-bold text-sm text-snow mb-4 uppercase tracking-wider">Resources</h4>
+        <ul class="space-y-3">
+          <li><a href="blog.html" class="footer-link hover:text-snow transition-colors">Blog</a></li>
+          <li><a href="help.html" class="footer-link hover:text-snow transition-colors">Help Center</a></li>
+          <li><a href="help.html#faq" class="footer-link hover:text-snow transition-colors">FAQ</a></li>
+          <li><a href="help.html#how-it-works" class="footer-link hover:text-snow transition-colors">How It Works</a></li>
+          <li><a href="help.html#security" class="footer-link hover:text-snow transition-colors">Security</a></li>
+        </ul>
+      </div>
+
+      <!-- Legal -->
+      <div>
+        <h4 class="font-display font-bold text-sm text-snow mb-4 uppercase tracking-wider">Legal</h4>
+        <ul class="space-y-3">
+          <li><a href="legal.html#tos" class="footer-link hover:text-snow transition-colors">Terms of Service</a></li>
+          <li><a href="legal.html#privacy" class="footer-link hover:text-snow transition-colors">Privacy Policy</a></li>
+          <li><a href="legal.html#cookies" class="footer-link hover:text-snow transition-colors">Cookie Policy</a></li>
+          <li><a href="legal.html#aml" class="footer-link hover:text-snow transition-colors">AML / KYC</a></li>
+          <li><a href="legal.html#responsible" class="footer-link hover:text-snow transition-colors">Responsible Use</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8" style="border-top: 1px solid rgba(255,255,255,0.06);">
+      <p class="text-xs text-muted">© 2026 PredictAfrica. All rights reserved. Africa on the Move™</p>
+      <p class="text-xs text-muted">Prediction markets involve risk. Participate responsibly.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Cookie banner -->
+<div id="cookie-banner" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:max-w-sm z-40 rounded-xl p-4" style="background:#132A4A; border: 1px solid rgba(4,194,201,0.2); box-shadow: 0 8px 32px rgba(0,0,0,0.4);">
+  <p class="text-xs text-muted leading-relaxed mb-3">We use cookies to improve your experience. <a href="legal.html#cookies" class="underline" style="color:#04C2C9;">Learn more</a></p>
+  <div class="flex gap-2">
+    <button onclick="dismissCookie()" class="btn-primary text-xs py-2 px-4">Accept All</button>
+    <button onclick="dismissCookie()" class="btn-ghost text-xs py-2 px-3 border border-white/10 rounded-lg">Decline</button>
+  </div>
+</div>
+
+<!-- PWA install prompt (hidden by default) -->
+<div id="pwa-prompt" class="hidden fixed bottom-4 left-4 z-40 rounded-xl p-4 max-w-xs" style="background:#132A4A; border: 1px solid rgba(217,164,65,0.2);">
+  <p class="text-sm font-semibold mb-1">Add to Home Screen</p>
+  <p class="text-xs text-muted mb-3">Get the PredictAfrica app for fast access and push notifications.</p>
+  <div class="flex gap-2">
+    <button id="pwa-install-btn" class="btn-primary text-xs py-2 px-4">Install</button>
+    <button onclick="document.getElementById('pwa-prompt').classList.add('hidden')" class="btn-ghost text-xs py-2 px-3 border border-white/10 rounded-lg">Later</button>
+  </div>
+</div>
+
+<script>
+  // ─── Mobile menu ───────────────────────────────────────────────────
+  const menuBtn = document.getElementById('menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  menuBtn.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', isOpen);
+    iconOpen.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  });
+
+  // ─── Navbar on scroll ──────────────────────────────────────────────
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.style.borderBottomColor = window.scrollY > 10
+      ? 'rgba(4,194,201,0.15)' : 'rgba(4,194,201,0.1)';
+  }, { passive: true });
+
+  // ─── Category filter ───────────────────────────────────────────────
+  document.querySelectorAll('.cat-pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+
+      const cat = pill.dataset.cat;
+      document.querySelectorAll('#markets-grid .market-card').forEach(card => {
+        const show = cat === 'all' || card.dataset.cat === cat;
+        card.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        card.style.opacity = show ? '1' : '0.2';
+        card.style.pointerEvents = show ? 'auto' : 'none';
+        card.style.transform = show ? '' : 'scale(0.97)';
+      });
+    });
+  });
+
+  // ─── Scroll fade-up ────────────────────────────────────────────────
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // ─── Cookie banner ─────────────────────────────────────────────────
+  function dismissCookie() {
+    document.getElementById('cookie-banner').style.display = 'none';
+    localStorage.setItem('pa_cookie_consent', '1');
+  }
+  if (localStorage.getItem('pa_cookie_consent')) {
+    document.getElementById('cookie-banner').style.display = 'none';
+  }
+
+  // ─── PWA install ───────────────────────────────────────────────────
+  let deferredPrompt;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById('pwa-prompt').classList.remove('hidden');
+  });
+  document.getElementById('pwa-install-btn').addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('pwa-prompt').classList.add('hidden');
+    }
+  });
+
+  // ─── Service Worker ────────────────────────────────────────────────
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
+</script>
+</body>
+</html>

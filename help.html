@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1A2F" />
+  <title>Help Center — PredictAfrica</title>
+
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/Predict.Africa.png" />
+  <link rel="icon" type="image/png" href="/Predict.Africa.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A1A2F', surface: '#0E2340', elevated: '#132A4A',
+            teal: { DEFAULT: '#04C2C9', dark: '#028F94', light: '#3DD6DC' },
+            gold: { DEFAULT: '#D9A441', dark: '#B8832A', light: '#E8BC6A' },
+            snow: '#F6F8F9', muted: '#8B9CB3',
+          },
+          fontFamily: { display: ['Montserrat', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #0A1A2F; color: #F6F8F9; font-family: 'Inter', sans-serif; }
+
+    .nav-glass {
+      background: rgba(10,26,47,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(4,194,201,0.12);
+    }
+
+    /* Hero search */
+    .help-hero {
+      background: linear-gradient(135deg, #0E2340 0%, #132A4A 50%, #0A1A2F 100%);
+      border-bottom: 1px solid rgba(4,194,201,0.1);
+    }
+
+    /* Search input */
+    .search-input {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 14px 20px 14px 52px;
+      color: #F6F8F9;
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .search-input:focus { border-color: #04C2C9; background: rgba(4,194,201,0.06); }
+    .search-input::placeholder { color: #8B9CB3; }
+
+    /* Category card */
+    .help-cat-card {
+      background: #0E2340;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      padding: 24px;
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+    .help-cat-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(4,194,201,0.3);
+      box-shadow: 0 6px 24px rgba(4,194,201,0.1);
+    }
+
+    /* FAQ accordion */
+    .faq-item {
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .faq-item:last-child { border-bottom: none; }
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 18px 0;
+      text-align: left;
+      cursor: pointer;
+      background: transparent;
+      border: none;
+      color: #F6F8F9;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .faq-question:hover { color: #04C2C9; }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.25s ease;
+      color: #8B9CB3;
+      font-size: 14px;
+      line-height: 1.7;
+    }
+    .faq-item.open .faq-answer { max-height: 400px; padding-bottom: 16px; }
+    .faq-chevron { flex-shrink: 0; transition: transform 0.25s; color: #8B9CB3; }
+    .faq-item.open .faq-chevron { transform: rotate(180deg); color: #04C2C9; }
+    .faq-item.open .faq-question { color: #04C2C9; }
+
+    /* Section nav */
+    .section-pill {
+      padding: 7px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #8B9CB3;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.08);
+      text-decoration: none;
+      display: inline-block;
+    }
+    .section-pill:hover { color: #F6F8F9; border-color: rgba(255,255,255,0.2); }
+    .section-pill.active { background: rgba(4,194,201,0.12); border-color: #04C2C9; color: #04C2C9; }
+
+    .card {
+      background: #0E2340;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+    }
+
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2">
+      <img src="/Predict.Africa.png" alt="PredictAfrica" class="h-9 w-auto" />
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="/markets.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Markets</a>
+      <a href="/create-market.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Create</a>
+      <a href="/leaderboard.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Leaderboard</a>
+      <a href="/blog.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Blog</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/auth.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Sign In</a>
+      <a href="/auth.html?tab=signup" class="text-sm font-semibold text-white px-4 py-2 rounded-lg" style="background:linear-gradient(135deg,#04C2C9,#028F94);">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HELP HERO -->
+<section class="help-hero pt-28 pb-14">
+  <div class="max-w-3xl mx-auto px-6 text-center">
+    <p class="text-xs font-bold uppercase tracking-widest text-teal mb-3">Help Center</p>
+    <h1 class="font-display text-4xl font-extrabold text-snow mb-4" style="letter-spacing:-0.03em;">How can we help you?</h1>
+    <p class="text-muted mb-8">Search our guides, FAQs, and documentation to get the most out of PredictAfrica.</p>
+    <div class="relative max-w-xl mx-auto">
+      <svg class="absolute left-4 top-1/2 -translate-y-1/2 text-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" class="search-input" placeholder="Search help articles…" />
+    </div>
+    <div class="flex flex-wrap gap-2 justify-center mt-5">
+      <span class="text-xs text-muted">Popular:</span>
+      <a href="#how-it-works" class="text-xs text-teal hover:opacity-80 transition-opacity">How predictions work</a>
+      <span class="text-xs text-muted">·</span>
+      <a href="#deposits" class="text-xs text-teal hover:opacity-80 transition-opacity">Depositing funds</a>
+      <span class="text-xs text-muted">·</span>
+      <a href="#kyc" class="text-xs text-teal hover:opacity-80 transition-opacity">KYC verification</a>
+      <span class="text-xs text-muted">·</span>
+      <a href="#resolution" class="text-xs text-teal hover:opacity-80 transition-opacity">Market resolution</a>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-6 py-16">
+
+  <!-- HELP CATEGORIES -->
+  <div class="mb-16 fade-up">
+    <h2 class="font-display text-xl font-bold text-snow mb-6" style="letter-spacing:-0.01em;">Browse by Topic</h2>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+
+      <a href="#how-it-works" class="help-cat-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4" style="background:rgba(4,194,201,0.1);">🎯</div>
+        <h3 class="font-display text-base font-bold text-snow mb-1">How It Works</h3>
+        <p class="text-sm text-muted">Learn prediction mechanics, AMM, and market resolution.</p>
+        <p class="text-xs text-teal mt-3 font-semibold">8 articles →</p>
+      </a>
+
+      <a href="#deposits" class="help-cat-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4" style="background:rgba(217,164,65,0.1);">💳</div>
+        <h3 class="font-display text-base font-bold text-snow mb-1">Deposits &amp; Withdrawals</h3>
+        <p class="text-sm text-muted">M-Pesa, Paystack, crypto wallets, and bank transfers.</p>
+        <p class="text-xs text-teal mt-3 font-semibold">12 articles →</p>
+      </a>
+
+      <a href="#account" class="help-cat-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4" style="background:rgba(155,89,182,0.1);">👤</div>
+        <h3 class="font-display text-base font-bold text-snow mb-1">Account &amp; KYC</h3>
+        <p class="text-sm text-muted">Verification, limits, security, and 2FA setup.</p>
+        <p class="text-xs text-teal mt-3 font-semibold">9 articles →</p>
+      </a>
+
+      <a href="#security" class="help-cat-card">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center text-2xl mb-4" style="background:rgba(231,76,60,0.1);">🔒</div>
+        <h3 class="font-display text-base font-bold text-snow mb-1">Security &amp; Safety</h3>
+        <p class="text-sm text-muted">Smart contract audits, responsible play, and dispute resolution.</p>
+        <p class="text-xs text-teal mt-3 font-semibold">6 articles →</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="grid lg:grid-cols-3 gap-10">
+
+    <!-- FAQ SECTIONS -->
+    <div class="lg:col-span-2">
+
+      <!-- HOW IT WORKS -->
+      <section id="how-it-works" class="mb-12 fade-up">
+        <h2 class="font-display text-xl font-bold text-snow mb-5 pt-2" style="letter-spacing:-0.01em;">How It Works</h2>
+        <div class="card p-6">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              What is a prediction market?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">A prediction market is a platform where you can stake real money on the outcome of future events — sports results, elections, crypto prices, celebrity news, and more. If you predict correctly, you earn a payout. The market price (e.g. 67% YES) reflects the crowd's collective estimate of probability. PredictAfrica uses an Automated Market Maker (AMM) model so you can always enter or exit a position.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              How does YES/NO trading work?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Each binary market has two outcomes: YES and NO. You buy shares of the outcome you believe will happen. Shares always settle at $1.00 if correct or $0.00 if wrong. If a market shows 70% YES, you can buy YES shares for ~$0.70 each — if YES wins, each share pays out $1.00, giving you a $0.30 profit per share. You can also sell your position at any time before resolution.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              What tokens can I use?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">PredictAfrica supports USDC, USDT, and DAI — all USD-pegged stablecoins. This means your balance and winnings are not subject to crypto price volatility. You can deposit using M-Pesa, Paystack, Flutterwave, MetaMask, or WalletConnect and convert to any of the supported stablecoins within the platform.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              How is the probability calculated?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Prices are set by our Logarithmic Market Scoring Rule (LMSR) AMM. As more people buy YES shares, the YES price rises and NO falls — and vice versa. There is no counterparty needed; the AMM always provides liquidity. Prices are a direct reflection of trading activity and represent the market's collective probability estimate.</div>
+          </div>
+          <div class="faq-item" id="resolution">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              How are markets resolved?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Markets resolve based on pre-defined resolution rules set by the market creator. Resolution data comes from Chainlink oracle feeds (for crypto/sports data) or verified news sources. All resolution criteria are shown on the market detail page. After resolution, winning positions are automatically paid out to your wallet within minutes.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEPOSITS -->
+      <section id="deposits" class="mb-12 fade-up">
+        <h2 class="font-display text-xl font-bold text-snow mb-5" style="letter-spacing:-0.01em;">Deposits &amp; Withdrawals</h2>
+        <div class="card p-6">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              How do I deposit via M-Pesa?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Go to Wallet → Deposit → Select M-Pesa. Enter your M-Pesa phone number and the amount. You'll receive an STK push prompt on your phone to authorise the payment. Funds are converted to USDC and credited to your account instantly (most cases under 30 seconds). Available in Kenya, Tanzania, Uganda, and Rwanda.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              What are the minimum deposit and withdrawal amounts?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Minimum deposit: $5 USD equivalent. Minimum withdrawal: $10 USD equivalent. Daily withdrawal limit is $1,000 for verified accounts and $200 for unverified accounts. Monthly limits vary by account tier. Complete KYC to unlock higher limits.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              How long do withdrawals take?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">M-Pesa and Paystack withdrawals are typically instant to 2 hours. Bank transfers take 1–3 business days. Crypto wallet withdrawals (MetaMask/WalletConnect) are on-chain and typically confirm within 1–5 minutes depending on network congestion.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              Are there fees?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Deposits: Your first deposit is free. Subsequent deposits have a 1% processing fee (capped at $5). Withdrawals: 0.5% fee, minimum $1. Market trades: A 1–2% platform fee is built into the AMM spread (shown in the trade summary before you confirm). There are no hidden fees.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ACCOUNT & KYC -->
+      <section id="account" class="mb-12 fade-up" id="kyc">
+        <h2 class="font-display text-xl font-bold text-snow mb-5" style="letter-spacing:-0.01em;">Account &amp; KYC</h2>
+        <div class="card p-6">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              Why do I need to verify my identity?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">KYC (Know Your Customer) is required to comply with anti-money laundering regulations in the jurisdictions where PredictAfrica operates. Verification also increases your daily and monthly limits significantly. You can trade with unverified accounts but deposits and withdrawals are limited to $200/day until you complete verification.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              What documents do I need for KYC?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Standard verification requires: (1) A government-issued ID — national ID, passport, or driving licence. (2) A selfie for facial verification. Advanced verification additionally requires proof of address (utility bill or bank statement dated within 90 days). Most verifications complete within 1–2 hours.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              How do I enable two-factor authentication?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Go to Profile → Settings → Security → Enable 2FA. We support TOTP apps (Google Authenticator, Authy) and SMS verification. We strongly recommend using an authenticator app rather than SMS. Once enabled, you'll need your 2FA code for every login and withdrawal.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECURITY -->
+      <section id="security" class="mb-12 fade-up">
+        <h2 class="font-display text-xl font-bold text-snow mb-5" style="letter-spacing:-0.01em;">Security &amp; Safety</h2>
+        <div class="card p-6">
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              Are smart contracts audited?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">Yes. All PredictAfrica smart contracts are audited by independent security firms before deployment. Audit reports are publicly available in our documentation. We use a multi-sig treasury with a 48-hour time-lock on all protocol upgrades. Bug bounties are available at security@predict.africa.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              What happens if I lose access to my account?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">For email/password accounts: Use the "Forgot password" link to reset via your registered email. For Web3 wallet accounts: Your funds are on-chain — reconnecting the same wallet restores your account. If you've lost your wallet seed phrase, we cannot recover your account. Always back up your seed phrase securely offline.</div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question" onclick="toggleFAQ(this)">
+              How do I report a market resolution dispute?
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </button>
+            <div class="faq-answer">On the market detail page, click "Dispute Resolution" and submit evidence within the 72-hour dispute window after resolution. Our resolution committee reviews all disputes within 5 business days. If the dispute is upheld, the market is re-resolved and affected positions are adjusted automatically.</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="flex flex-col gap-6">
+
+      <!-- QUICK LINKS -->
+      <div class="card p-5 fade-up">
+        <h3 class="font-display text-sm font-bold text-snow mb-4 uppercase tracking-wide">Sections</h3>
+        <div class="flex flex-col gap-2">
+          <a href="#how-it-works" class="text-sm text-muted hover:text-teal transition-colors py-1">🎯 How It Works</a>
+          <a href="#deposits" class="text-sm text-muted hover:text-teal transition-colors py-1">💳 Deposits &amp; Withdrawals</a>
+          <a href="#account" class="text-sm text-muted hover:text-teal transition-colors py-1">👤 Account &amp; KYC</a>
+          <a href="#security" class="text-sm text-muted hover:text-teal transition-colors py-1">🔒 Security &amp; Safety</a>
+        </div>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="card p-5 fade-up">
+        <h3 class="font-display text-sm font-bold text-snow mb-2 uppercase tracking-wide">Still need help?</h3>
+        <p class="text-sm text-muted mb-4 leading-relaxed">Our support team is available Mon–Fri, 8am–8pm WAT.</p>
+        <a href="mailto:support@predict.africa" class="block text-center text-sm font-semibold text-white px-4 py-3 rounded-xl transition-opacity hover:opacity-90" style="background:linear-gradient(135deg,#04C2C9,#028F94);">
+          Email Support
+        </a>
+        <div class="mt-3 flex gap-2">
+          <a href="#" class="flex-1 text-center text-xs font-semibold text-muted hover:text-snow py-2 rounded-lg transition-colors" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);">💬 Live Chat</a>
+          <a href="#" class="flex-1 text-center text-xs font-semibold text-muted hover:text-snow py-2 rounded-lg transition-colors" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.07);">🐦 Twitter</a>
+        </div>
+      </div>
+
+      <!-- POPULAR GUIDES -->
+      <div class="card p-5 fade-up">
+        <h3 class="font-display text-sm font-bold text-snow mb-4 uppercase tracking-wide">Popular Guides</h3>
+        <div class="flex flex-col gap-3">
+          <a href="#" class="flex items-start gap-3 group">
+            <span class="text-lg flex-shrink-0">🏁</span>
+            <p class="text-sm text-muted group-hover:text-snow transition-colors leading-snug">Getting started in 5 minutes</p>
+          </a>
+          <a href="#" class="flex items-start gap-3 group">
+            <span class="text-lg flex-shrink-0">📱</span>
+            <p class="text-sm text-muted group-hover:text-snow transition-colors leading-snug">Depositing via M-Pesa (step by step)</p>
+          </a>
+          <a href="#" class="flex items-start gap-3 group">
+            <span class="text-lg flex-shrink-0">📊</span>
+            <p class="text-sm text-muted group-hover:text-snow transition-colors leading-snug">Understanding AMM pricing</p>
+          </a>
+          <a href="#" class="flex items-start gap-3 group">
+            <span class="text-lg flex-shrink-0">🏆</span>
+            <p class="text-sm text-muted group-hover:text-snow transition-colors leading-snug">How the leaderboard is calculated</p>
+          </a>
+          <a href="#" class="flex items-start gap-3 group">
+            <span class="text-lg flex-shrink-0">⚡</span>
+            <p class="text-sm text-muted group-hover:text-snow transition-colors leading-snug">Creating your first market</p>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER MINI -->
+<footer style="border-top:1px solid rgba(255,255,255,0.06); padding:24px 0;">
+  <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+    <p class="text-xs text-muted">© 2026 PredictAfrica. Questions? <a href="mailto:support@predict.africa" class="text-teal hover:opacity-80">support@predict.africa</a></p>
+    <div class="flex gap-5">
+      <a href="/legal.html" class="text-xs text-muted hover:text-snow transition-colors">Terms</a>
+      <a href="/legal.html#privacy" class="text-xs text-muted hover:text-snow transition-colors">Privacy</a>
+      <a href="/blog.html" class="text-xs text-muted hover:text-snow transition-colors">Blog</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleFAQ(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    // Close all
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    // Open this one if it was closed
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

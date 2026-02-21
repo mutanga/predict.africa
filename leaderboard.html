@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1A2F" />
+  <title>Leaderboard — PredictAfrica</title>
+  <link rel="icon" type="image/png" href="/Predict.Africa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { background: #0A1A2F; color: #F6F8F9; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+    .nav-glass { background: rgba(10,26,47,0.9); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(4,194,201,0.1); }
+    .btn-ghost { background: transparent; color: #8B9CB3; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: color .15s, background .15s; font-size: .875rem; }
+    .btn-ghost:hover { color: #F6F8F9; background: rgba(255,255,255,0.05); }
+    .btn-primary { background: linear-gradient(135deg, #04C2C9, #028F94); color: #0A1A2F; font-weight: 700; border-radius: 10px; padding: 10px 22px; display: inline-flex; align-items: center; gap: 8px; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 20px rgba(4,194,201,0.25); }
+    .btn-primary:hover { transform: translateY(-2px); }
+    .card { background: #0E2340; border: 1px solid rgba(4,194,201,0.12); border-radius: 14px; }
+    .tab-pill { padding: 7px 18px; border-radius: 999px; font-size: .8125rem; font-weight: 600; border: 1.5px solid rgba(4,194,201,0.2); color: #8B9CB3; background: transparent; cursor: pointer; transition: all .2s; }
+    .tab-pill:hover { color: #F6F8F9; border-color: rgba(4,194,201,0.4); }
+    .tab-pill.active { background: #04C2C9; color: #0A1A2F; border-color: #04C2C9; }
+    .lb-row { border-bottom: 1px solid rgba(19,42,74,0.8); transition: background .15s; display: grid; grid-template-columns: 48px 1fr 100px 80px 80px; align-items: center; padding: 14px 16px; gap: 8px; }
+    .lb-row:hover { background: rgba(4,194,201,0.04); }
+    .lb-row.me { border: 1px solid rgba(217,164,65,0.3); border-radius: 10px; background: rgba(217,164,65,0.04); }
+    .lb-row:last-child { border-bottom: none; }
+    .avatar { width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: .875rem; flex-shrink: 0; font-family: 'Montserrat', sans-serif; }
+    .badge-chip { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 8px; font-size: .75rem; font-weight: 600; }
+    .podium-card { border-radius: 16px; padding: 20px 16px; text-align: center; border: 1px solid; }
+    .text-gradient { background: linear-gradient(135deg, #04C2C9, #D9A441); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #0A1A2F; } ::-webkit-scrollbar-thumb { background: rgba(4,194,201,0.3); border-radius: 999px; }
+    #mobile-menu { display: none; } #mobile-menu.open { display: block; }
+    @media (max-width: 640px) { .lb-row { grid-template-columns: 36px 1fr 80px 60px; } .lb-col-winrate { display: none; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-glass">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="/"><img src="./Predict.Africa.png" alt="PredictAfrica" class="h-9 w-auto" /></a>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="markets.html" class="btn-ghost">Markets</a>
+      <a href="create-market.html" class="btn-ghost">Create</a>
+      <a href="leaderboard.html" class="btn-ghost" style="color:#04C2C9;">Leaderboard</a>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="auth.html" class="btn-ghost">Sign In</a>
+      <a href="auth.html#signup" class="btn-primary text-sm px-5 py-2.5">Get Started</a>
+    </div>
+    <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/5"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+  </div>
+  <div id="mobile-menu" class="nav-glass border-t border-white/5 px-4 py-4 space-y-1">
+    <a href="markets.html" class="block px-3 py-2.5 text-sm text-snow/80">Markets</a>
+    <a href="create-market.html" class="block px-3 py-2.5 text-sm text-snow/80">Create Market</a>
+  </div>
+</nav>
+
+<!-- HEADER -->
+<div class="pt-16" style="background:linear-gradient(180deg,#0B1E35 0%,#0A1A2F 100%);">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest mb-2" style="color:#D9A441;">Hall of Fame</p>
+        <h1 class="font-display font-extrabold text-3xl sm:text-4xl" style="letter-spacing:-0.02em;">Top Predictors</h1>
+        <p class="text-muted text-sm mt-1">Africa's sharpest minds, ranked by P&L and accuracy.</p>
+      </div>
+      <a href="auth.html#signup" class="btn-primary text-sm flex-shrink-0">Join & Compete</a>
+    </div>
+  </div>
+</div>
+
+<!-- FILTERS -->
+<div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row sm:items-center gap-4">
+  <!-- Period -->
+  <div class="flex gap-2 overflow-x-auto" style="scrollbar-width:none;">
+    <button class="tab-pill active" onclick="setPeriod(this, 'all')">All Time</button>
+    <button class="tab-pill" onclick="setPeriod(this, 'month')">This Month</button>
+    <button class="tab-pill" onclick="setPeriod(this, 'week')">This Week</button>
+  </div>
+  <!-- Category -->
+  <div class="flex gap-2 overflow-x-auto ml-0 sm:ml-4" style="scrollbar-width:none;">
+    <button class="tab-pill active" onclick="setCat(this, 'all')">All</button>
+    <button class="tab-pill" onclick="setCat(this, 'football')">⚽ Football</button>
+    <button class="tab-pill" onclick="setCat(this, 'elections')">🗳️ Elections</button>
+    <button class="tab-pill" onclick="setCat(this, 'sports')">🏃 Sports</button>
+    <button class="tab-pill" onclick="setCat(this, 'music')">🎵 Music</button>
+  </div>
+</div>
+
+<div class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 space-y-8">
+
+  <!-- PODIUM: Top 3 -->
+  <div class="grid grid-cols-3 gap-4 max-w-2xl mx-auto">
+    <!-- 2nd -->
+    <div class="podium-card mt-8" style="background:rgba(139,156,179,0.06); border-color:rgba(139,156,179,0.2);">
+      <div class="text-2xl mb-2">🥈</div>
+      <div class="avatar mx-auto mb-2" style="background:linear-gradient(135deg,#D9A441,#B8832A); color:#0A1A2F;">P</div>
+      <p class="font-display font-bold text-sm">PredictorNG</p>
+      <p class="text-xs text-muted">Nigeria 🇳🇬</p>
+      <p class="font-display font-black text-lg mt-2" style="color:#2ECC71;">+$9,234</p>
+      <p class="text-xs text-muted mt-0.5">87% accuracy</p>
+    </div>
+    <!-- 1st -->
+    <div class="podium-card" style="background:rgba(217,164,65,0.08); border-color:rgba(217,164,65,0.4); box-shadow:0 0 32px rgba(217,164,65,0.12);">
+      <div class="text-3xl mb-2">🥇</div>
+      <div class="avatar mx-auto mb-2" style="background:linear-gradient(135deg,#04C2C9,#028F94); color:#0A1A2F; width:44px; height:44px; font-size:1rem;">O</div>
+      <p class="font-display font-bold">OracleMaster_KE</p>
+      <p class="text-xs text-muted">Kenya 🇰🇪</p>
+      <p class="font-display font-black text-xl mt-2 text-gradient">+$12,847</p>
+      <p class="text-xs mt-0.5" style="color:#D9A441;">94% accuracy</p>
+    </div>
+    <!-- 3rd -->
+    <div class="podium-card mt-12" style="background:rgba(205,127,50,0.06); border-color:rgba(205,127,50,0.2);">
+      <div class="text-2xl mb-2">🥉</div>
+      <div class="avatar mx-auto mb-2" style="background:linear-gradient(135deg,#9B59B6,#7D3C98); color:#fff;">Z</div>
+      <p class="font-display font-bold text-sm">ZAMarketWizard</p>
+      <p class="text-xs text-muted">South Africa 🇿🇦</p>
+      <p class="font-display font-black text-lg mt-2" style="color:#2ECC71;">+$7,891</p>
+      <p class="text-xs text-muted mt-0.5">82% accuracy</p>
+    </div>
+  </div>
+
+  <!-- FULL TABLE -->
+  <div class="card overflow-hidden">
+    <!-- Header row -->
+    <div class="lb-row text-xs font-semibold uppercase tracking-wider text-muted" style="background:#0E2340; border-bottom:1px solid rgba(4,194,201,0.1); padding-top:10px; padding-bottom:10px;">
+      <div>#</div>
+      <div>Predictor</div>
+      <div class="text-right">Profit</div>
+      <div class="text-right">Accuracy</div>
+      <div class="text-right lb-col-winrate">Markets</div>
+    </div>
+
+    <div id="lb-table" style="background:#0A1A2F;">
+      <!-- Rows rendered by JS -->
+    </div>
+  </div>
+
+  <!-- How ranking works -->
+  <div class="card p-6 sm:p-8">
+    <h3 class="font-display font-bold text-lg mb-5">How Rankings Work</h3>
+    <div class="grid sm:grid-cols-3 gap-5">
+      <div class="p-4 rounded-xl" style="background:#132A4A;">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(4,194,201,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#04C2C9" stroke-width="2" stroke-linecap="round"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></svg>
+        </div>
+        <h4 class="font-semibold text-sm mb-1">P&L Score</h4>
+        <p class="text-xs text-muted leading-relaxed">Net profit/loss across all resolved markets. Calculated in USDC.</p>
+      </div>
+      <div class="p-4 rounded-xl" style="background:#132A4A;">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(217,164,65,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h4 class="font-semibold text-sm mb-1">Accuracy Rate</h4>
+        <p class="text-xs text-muted leading-relaxed">% of positions that resolved in your favour. Min. 10 markets to qualify.</p>
+      </div>
+      <div class="p-4 rounded-xl" style="background:#132A4A;">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center mb-3" style="background:rgba(46,204,113,0.1);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+        </div>
+        <h4 class="font-semibold text-sm mb-1">Reputation Badges</h4>
+        <p class="text-xs text-muted leading-relaxed">Earn special badges for streaks, category expertise, and volume milestones.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Badges section -->
+  <div class="card p-6 sm:p-8">
+    <h3 class="font-display font-bold text-lg mb-5">Earn Badges</h3>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(217,164,65,0.2);">
+        <div class="text-3xl mb-2">⭐</div>
+        <p class="font-semibold text-sm">Early Bird</p>
+        <p class="text-xs text-muted mt-1">Join in the first 6 months</p>
+      </div>
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(4,194,201,0.2);">
+        <div class="text-3xl mb-2">🔥</div>
+        <p class="font-semibold text-sm">Hot Streak</p>
+        <p class="text-xs text-muted mt-1">Win 10 markets in a row</p>
+      </div>
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(46,204,113,0.2);">
+        <div class="text-3xl mb-2">🎯</div>
+        <p class="font-semibold text-sm">Oracle</p>
+        <p class="text-xs text-muted mt-1">Achieve 90%+ accuracy</p>
+      </div>
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(155,89,182,0.2);">
+        <div class="text-3xl mb-2">💎</div>
+        <p class="font-semibold text-sm">Diamond Hands</p>
+        <p class="text-xs text-muted mt-1">$10K+ lifetime profit</p>
+      </div>
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(255,159,67,0.2);">
+        <div class="text-3xl mb-2">⚽</div>
+        <p class="font-semibold text-sm">Football Pro</p>
+        <p class="text-xs text-muted mt-1">50+ correct football calls</p>
+      </div>
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(217,164,65,0.2);">
+        <div class="text-3xl mb-2">🗳️</div>
+        <p class="font-semibold text-sm">Politico</p>
+        <p class="text-xs text-muted mt-1">Expert in elections markets</p>
+      </div>
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(4,194,201,0.2);">
+        <div class="text-3xl mb-2">🌍</div>
+        <p class="font-semibold text-sm">Pan-African</p>
+        <p class="text-xs text-muted mt-1">Trade in 10+ countries</p>
+      </div>
+      <div class="p-4 rounded-xl text-center" style="background:#132A4A; border:1px solid rgba(139,156,179,0.2);">
+        <div class="text-3xl mb-2">🤝</div>
+        <p class="font-semibold text-sm">Recruiter</p>
+        <p class="text-xs text-muted mt-1">Refer 10+ active users</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const players = [
+    { rank:1, init:'O', name:'OracleMaster_KE', country:'Kenya 🇰🇪', profit:12847, acc:94, markets:287, bg:'linear-gradient(135deg,#04C2C9,#028F94)', color:'#0A1A2F', me:false },
+    { rank:2, init:'P', name:'PredictorNG',     country:'Nigeria 🇳🇬', profit:9234,  acc:87, markets:341, bg:'linear-gradient(135deg,#D9A441,#B8832A)', color:'#0A1A2F', me:false },
+    { rank:3, init:'Z', name:'ZAMarketWizard',  country:'S. Africa 🇿🇦', profit:7891, acc:82, markets:198, bg:'linear-gradient(135deg,#9B59B6,#7D3C98)', color:'#fff', me:false },
+    { rank:4, init:'G', name:'GhanaGuru',       country:'Ghana 🇬🇭',  profit:6123,  acc:79, markets:154, bg:'linear-gradient(135deg,#2ECC71,#1A8A4A)', color:'#0A1A2F', me:false },
+    { rank:5, init:'E', name:'EthiopianEdge',   country:'Ethiopia 🇪🇹', profit:5447, acc:76, markets:122, bg:'linear-gradient(135deg,#E74C3C,#A93226)', color:'#fff', me:false },
+    { rank:6, init:'S', name:'SenegalSeer',     country:'Senegal 🇸🇳',  profit:4892, acc:74, markets:209, bg:'linear-gradient(135deg,#3498DB,#1A5276)', color:'#fff', me:false },
+    { rank:7, init:'R', name:'RwandaRational',  country:'Rwanda 🇷🇼',   profit:4210, acc:71, markets:88,  bg:'linear-gradient(135deg,#1ABC9C,#0E8A72)', color:'#0A1A2F', me:false },
+    { rank:8, init:'T', name:'TanzanianTrade',  country:'Tanzania 🇹🇿', profit:3987, acc:69, markets:167, bg:'linear-gradient(135deg,#F39C12,#D68910)', color:'#0A1A2F', me:false },
+    { rank:9, init:'C', name:'CairoCalc',       country:'Egypt 🇪🇬',   profit:3654, acc:68, markets:201, bg:'linear-gradient(135deg,#C0392B,#922B21)', color:'#fff', me:false },
+    { rank:10,init:'M', name:'MoroccoMind',     country:'Morocco 🇲🇦',  profit:3412, acc:67, markets:143, bg:'linear-gradient(135deg,#884EA0,#6C3483)', color:'#fff', me:false },
+    { rank:11,init:'L', name:'LagosLedger',     country:'Nigeria 🇳🇬', profit:3201, acc:66, markets:178, bg:'linear-gradient(135deg,#1F618D,#154360)', color:'#fff', me:false },
+    { rank:12,init:'K', name:'KampalaCalls',    country:'Uganda 🇺🇬',   profit:2988, acc:65, markets:99,  bg:'linear-gradient(135deg,#28B463,#1D8348)', color:'#fff', me:false },
+    { rank:13,init:'N', name:'NairobiNarrow',   country:'Kenya 🇰🇪',    profit:2754, acc:64, markets:131, bg:'linear-gradient(135deg,#CA6F1E,#A04000)', color:'#fff', me:false },
+    { rank:14,init:'A', name:'AccraAnalyst',    country:'Ghana 🇬🇭',   profit:2540, acc:63, markets:115, bg:'linear-gradient(135deg,#16A085,#0E6655)', color:'#fff', me:false },
+    { rank:15,init:'D', name:'DakarDatum',      country:'Senegal 🇸🇳',  profit:2311, acc:62, markets:87,  bg:'linear-gradient(135deg,#7D6608,#6E2F00)', color:'#fff', me:false },
+    { rank:16,init:'B', name:'BissauBull',      country:'Guinea-B 🇬🇼', profit:2187, acc:61, markets:76,  bg:'linear-gradient(135deg,#512E5F,#3B1F6A)', color:'#fff', me:false },
+    { rank:17,init:'H', name:'HarareForecast',  country:'Zimbabwe 🇿🇼', profit:1943, acc:60, markets:93,  bg:'linear-gradient(135deg,#17202A,#273746)', color:'#fff', me:false },
+    { rank:18,init:'F', name:'FreetownFuture',  country:'S. Leone 🇸🇱',  profit:1822, acc:60, markets:68,  bg:'linear-gradient(135deg,#641E16,#4A235A)', color:'#fff', me:false },
+    { rank:19,init:'J', name:'JohannesPred',    country:'S. Africa 🇿🇦', profit:1745, acc:59, markets:112, bg:'linear-gradient(135deg,#1A5276,#154360)', color:'#fff', me:false },
+    { rank:38,init:'Y', name:'YemiPredictor ★', country:'Nigeria 🇳🇬',  profit:3412, acc:76, markets:142, bg:'linear-gradient(135deg,#04C2C9,#028F94)', color:'#0A1A2F', me:true },
+  ];
+
+  function renderTable() {
+    const tbody = document.getElementById('lb-table');
+    tbody.innerHTML = players.map(p => {
+      const rankLabel = p.rank <= 3 ? ['🥇','🥈','🥉'][p.rank-1] : `<span class="font-semibold text-sm text-muted">${p.rank}</span>`;
+      return `<div class="lb-row${p.me ? ' me' : ''}">
+        <div>${rankLabel}</div>
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="avatar flex-shrink-0" style="background:${p.bg}; color:${p.color};">${p.init}</div>
+          <div class="min-w-0">
+            <p class="text-sm font-semibold truncate">${p.name}</p>
+            <p class="text-xs text-muted">${p.country}</p>
+          </div>
+          ${p.me ? '<span class="ml-1 px-1.5 py-0.5 text-xs font-bold rounded" style="background:rgba(217,164,65,0.15);color:#D9A441;flex-shrink:0;">You</span>' : ''}
+        </div>
+        <div class="text-right font-display font-bold" style="color:#2ECC71;">+$${p.profit.toLocaleString()}</div>
+        <div class="text-right"><span class="px-2 py-0.5 rounded-full text-xs font-bold" style="background:rgba(46,204,113,0.1); color:#2ECC71;">${p.acc}%</span></div>
+        <div class="text-right text-sm text-muted lb-col-winrate">${p.markets}</div>
+      </div>`;
+    }).join('');
+  }
+
+  function setPeriod(btn, period) {
+    btn.closest('.flex').querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTable(); // In real app: re-fetch with period filter
+  }
+
+  function setCat(btn, cat) {
+    btn.closest('.flex').querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTable(); // In real app: re-fetch with cat filter
+  }
+
+  document.getElementById('menu-btn').addEventListener('click', () => {
+    document.getElementById('mobile-menu').classList.toggle('open');
+  });
+
+  renderTable();
+</script>
+</body>
+</html>

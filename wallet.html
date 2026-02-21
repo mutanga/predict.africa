@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1A2F" />
+  <title>Wallet — PredictAfrica</title>
+
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/Predict.Africa.png" />
+  <link rel="icon" type="image/png" href="/Predict.Africa.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A1A2F',
+            surface: '#0E2340',
+            elevated: '#132A4A',
+            teal: { DEFAULT: '#04C2C9', dark: '#028F94', light: '#3DD6DC' },
+            gold: { DEFAULT: '#D9A441', dark: '#B8832A', light: '#E8BC6A' },
+            snow: '#F6F8F9',
+            muted: '#8B9CB3',
+          },
+          fontFamily: {
+            display: ['Montserrat', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #0A1A2F; color: #F6F8F9; font-family: 'Inter', sans-serif; }
+
+    .nav-glass {
+      background: rgba(10,26,47,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(4,194,201,0.12);
+    }
+
+    .card {
+      background: #0E2340;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+    }
+    .card-elevated {
+      background: #132A4A;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+    }
+
+    .balance-card {
+      background: linear-gradient(135deg, #04C2C9 0%, #028F94 40%, #0A1A2F 100%);
+      border-radius: 20px;
+      position: relative;
+      overflow: hidden;
+    }
+    .balance-card::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(217,164,65,0.25) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+    .balance-card::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: -20px;
+      width: 240px; height: 240px;
+      background: radial-gradient(circle, rgba(4,194,201,0.15) 0%, transparent 70%);
+      border-radius: 50%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #04C2C9, #028F94);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+      box-shadow: 0 4px 16px rgba(4,194,201,0.3);
+    }
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn-primary:active { transform: translateY(0); }
+
+    .btn-ghost {
+      background: rgba(255,255,255,0.06);
+      color: #F6F8F9;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 10px 22px;
+      font-size: 14px;
+      border: 1px solid rgba(255,255,255,0.12);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
+
+    .method-card {
+      background: #132A4A;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      width: 100%;
+      text-align: left;
+    }
+    .method-card:hover { border-color: rgba(4,194,201,0.4); background: rgba(4,194,201,0.05); transform: translateY(-2px); }
+    .method-card.active { border-color: #04C2C9; background: rgba(4,194,201,0.08); }
+
+    .token-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #8B9CB3;
+    }
+    .token-badge:hover { background: rgba(4,194,201,0.15); border-color: rgba(4,194,201,0.4); color: #04C2C9; }
+    .token-badge.active { background: rgba(4,194,201,0.15); border-color: #04C2C9; color: #04C2C9; }
+
+    .tx-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+    .tx-row:last-child { border-bottom: none; }
+
+    .tab-pill {
+      padding: 6px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      color: #8B9CB3;
+      background: transparent;
+      border: none;
+    }
+    .tab-pill.active { background: rgba(4,194,201,0.12); color: #04C2C9; }
+    .tab-pill:hover:not(.active) { color: #F6F8F9; }
+
+    .input-field {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 10px;
+      padding: 12px 16px;
+      color: #F6F8F9;
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .input-field:focus { border-color: #04C2C9; background: rgba(4,194,201,0.04); }
+    .input-field::placeholder { color: #8B9CB3; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .status-completed { background: rgba(46,204,113,0.15); color: #2ECC71; }
+    .status-pending { background: rgba(217,164,65,0.15); color: #D9A441; }
+    .status-failed { background: rgba(231,76,60,0.15); color: #E74C3C; }
+
+    .stat-mini {
+      background: #132A4A;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .progress-bar {
+      height: 4px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #04C2C9, #D9A441);
+      border-radius: 4px;
+    }
+
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      z-index: 999;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .modal-overlay.open { opacity: 1; pointer-events: auto; }
+    .modal-box {
+      background: #0E2340;
+      border: 1px solid rgba(4,194,201,0.2);
+      border-radius: 20px;
+      padding: 32px;
+      width: 100%; max-width: 460px;
+      transform: translateY(16px);
+      transition: transform 0.25s;
+      margin: 16px;
+    }
+    .modal-overlay.open .modal-box { transform: translateY(0); }
+
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2">
+      <img src="/Predict.Africa.png" alt="PredictAfrica" class="h-9 w-auto" />
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="/markets.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Markets</a>
+      <a href="/create-market.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Create</a>
+      <a href="/leaderboard.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Leaderboard</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/wallet.html" class="text-sm font-semibold text-teal">Wallet</a>
+      <a href="/profile.html">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm text-white" style="background: linear-gradient(135deg, #04C2C9, #028F94);">Y</div>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main class="max-w-7xl mx-auto px-6 pt-28 pb-20">
+
+  <!-- PAGE HEADER -->
+  <div class="mb-8 fade-up">
+    <h1 class="font-display text-3xl font-extrabold text-snow mb-1" style="letter-spacing:-0.02em;">My Wallet</h1>
+    <p class="text-muted text-sm">Manage your funds, deposit, withdraw, and view transaction history.</p>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+    <!-- LEFT: balance + tokens + transactions -->
+    <div class="xl:col-span-2 flex flex-col gap-6">
+
+      <!-- BALANCE CARD -->
+      <div class="balance-card p-7 fade-up">
+        <div class="relative z-10">
+          <p class="text-xs font-semibold uppercase tracking-widest mb-1" style="color:rgba(255,255,255,0.6);">Total Balance</p>
+          <p class="font-display text-5xl font-extrabold text-white mb-1" style="letter-spacing:-0.03em;">$2,847.50</p>
+          <p class="text-sm mb-6" style="color:rgba(255,255,255,0.65);">≈ 2,847.50 USDC &nbsp;·&nbsp; Connected: MetaMask &nbsp;·&nbsp; <span style="color:rgba(46,204,113,0.9);">+$441 this month</span></p>
+          <div class="flex gap-3 flex-wrap">
+            <button class="btn-primary" onclick="openModal('deposit')">↓ &nbsp;Deposit</button>
+            <button class="btn-ghost" onclick="openModal('withdraw')">↑ &nbsp;Withdraw</button>
+            <button class="btn-ghost" onclick="openModal('send')">→ &nbsp;Send</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TOKEN BALANCES -->
+      <div class="card p-6 fade-up">
+        <h2 class="font-display text-base font-bold text-snow mb-4">Token Balances</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+
+          <div class="card-elevated p-4">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" style="background:rgba(39,117,202,0.2); color:#2775CA;">$</div>
+              <span class="font-semibold text-sm text-snow">USDC</span>
+              <span class="ml-auto text-xs px-2 py-0.5 rounded-full font-semibold" style="background:rgba(46,204,113,0.12); color:#2ECC71;">Active</span>
+            </div>
+            <p class="font-display text-2xl font-extrabold text-snow" style="letter-spacing:-0.02em;">1,420.00</p>
+            <p class="text-xs text-muted mt-1">≈ $1,420.00 USD</p>
+            <div class="progress-bar mt-3"><div class="progress-fill" style="width:50%"></div></div>
+            <p class="text-xs text-muted mt-1">50% of portfolio</p>
+          </div>
+
+          <div class="card-elevated p-4">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" style="background:rgba(38,161,123,0.2); color:#26A17B;">₮</div>
+              <span class="font-semibold text-sm text-snow">USDT</span>
+              <span class="ml-auto text-xs px-2 py-0.5 rounded-full font-semibold" style="background:rgba(46,204,113,0.12); color:#2ECC71;">Active</span>
+            </div>
+            <p class="font-display text-2xl font-extrabold text-snow" style="letter-spacing:-0.02em;">900.50</p>
+            <p class="text-xs text-muted mt-1">≈ $900.50 USD</p>
+            <div class="progress-bar mt-3"><div class="progress-fill" style="width:32%"></div></div>
+            <p class="text-xs text-muted mt-1">32% of portfolio</p>
+          </div>
+
+          <div class="card-elevated p-4">
+            <div class="flex items-center gap-2 mb-3">
+              <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" style="background:rgba(247,159,49,0.2); color:#F79F31;">◈</div>
+              <span class="font-semibold text-sm text-snow">DAI</span>
+              <span class="ml-auto text-xs px-2 py-0.5 rounded-full font-semibold" style="background:rgba(139,156,179,0.15); color:#8B9CB3;">Low</span>
+            </div>
+            <p class="font-display text-2xl font-extrabold text-snow" style="letter-spacing:-0.02em;">527.00</p>
+            <p class="text-xs text-muted mt-1">≈ $527.00 USD</p>
+            <div class="progress-bar mt-3"><div class="progress-fill" style="width:18%"></div></div>
+            <p class="text-xs text-muted mt-1">18% of portfolio</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TRANSACTIONS -->
+      <div class="card p-6 fade-up">
+        <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+          <h2 class="font-display text-base font-bold text-snow">Transaction History</h2>
+          <div class="flex gap-1 flex-wrap">
+            <button class="tab-pill active" onclick="filterTx(this,'all')">All</button>
+            <button class="tab-pill" onclick="filterTx(this,'deposit')">Deposits</button>
+            <button class="tab-pill" onclick="filterTx(this,'withdraw')">Withdrawals</button>
+            <button class="tab-pill" onclick="filterTx(this,'trade')">Trades</button>
+          </div>
+        </div>
+
+        <div id="tx-list"></div>
+
+        <button class="w-full mt-4 py-3 text-sm font-semibold text-muted hover:text-teal transition-colors" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06); border-radius:10px;">
+          Load More Transactions
+        </button>
+      </div>
+
+    </div>
+
+    <!-- RIGHT: stats + payment methods + limits -->
+    <div class="flex flex-col gap-6">
+
+      <!-- QUICK STATS -->
+      <div class="card p-5 fade-up">
+        <h2 class="font-display text-base font-bold text-snow mb-4">This Month</h2>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="stat-mini">
+            <p class="text-xs text-muted mb-1">Deposited</p>
+            <p class="font-display text-xl font-extrabold text-snow">$1,200</p>
+          </div>
+          <div class="stat-mini">
+            <p class="text-xs text-muted mb-1">Withdrawn</p>
+            <p class="font-display text-xl font-extrabold text-snow">$300</p>
+          </div>
+          <div class="stat-mini">
+            <p class="text-xs text-muted mb-1">Winnings</p>
+            <p class="font-display text-xl font-extrabold" style="color:#2ECC71;">+$441</p>
+          </div>
+          <div class="stat-mini">
+            <p class="text-xs text-muted mb-1">Fees Paid</p>
+            <p class="font-display text-xl font-extrabold text-muted">$18.60</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- PAYMENT METHODS -->
+      <div class="card p-5 fade-up">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-display text-base font-bold text-snow">Payment Methods</h2>
+          <button class="text-xs font-semibold text-teal hover:opacity-80 transition-opacity">+ Add</button>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <div class="method-card active">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(4,194,201,0.12);">🦊</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-snow">MetaMask</p>
+              <p class="text-xs text-muted truncate">0x4a3b...f91c</p>
+            </div>
+            <span class="status-badge status-completed">Connected</span>
+          </div>
+
+          <div class="method-card">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(0,150,100,0.12);">📱</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-snow">M-Pesa</p>
+              <p class="text-xs text-muted">+254 712 *** 456</p>
+            </div>
+            <span class="status-badge status-completed">Verified</span>
+          </div>
+
+          <div class="method-card">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(0,161,214,0.12);">💳</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-snow">Paystack</p>
+              <p class="text-xs text-muted">Visa ···· 4242</p>
+            </div>
+            <span class="status-badge status-completed">Verified</span>
+          </div>
+
+          <div class="method-card">
+            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-lg flex-shrink-0" style="background:rgba(229,57,53,0.1);">🔗</div>
+            <div class="flex-1 min-w-0">
+              <p class="text-sm font-semibold text-snow">WalletConnect</p>
+              <p class="text-xs text-muted">Not connected</p>
+            </div>
+            <span class="status-badge status-pending">Inactive</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIMITS & KYC -->
+      <div class="card p-5 fade-up">
+        <h2 class="font-display text-base font-bold text-snow mb-4">Limits &amp; Verification</h2>
+
+        <div class="mb-4">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-muted">Daily Withdraw Limit</span>
+            <span class="font-semibold text-snow">$300 / $1,000</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:30%"></div></div>
+        </div>
+
+        <div class="mb-5">
+          <div class="flex justify-between text-xs mb-1">
+            <span class="text-muted">Monthly Volume</span>
+            <span class="font-semibold text-snow">$4,200 / $10,000</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill" style="width:42%"></div></div>
+        </div>
+
+        <div class="card-elevated p-4">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0" style="background:rgba(217,164,65,0.15);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-snow mb-1">KYC Verified ✓</p>
+              <p class="text-xs text-muted leading-relaxed">Your identity is verified. Increase limits by completing advanced verification.</p>
+              <button class="mt-2 text-xs font-semibold text-teal hover:opacity-80 transition-opacity">Upgrade Limits →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<!-- DEPOSIT MODAL -->
+<div class="modal-overlay" id="modal-deposit">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display text-xl font-bold text-snow">Deposit Funds</h3>
+      <button onclick="closeModal('deposit')" class="text-muted hover:text-snow transition-colors text-2xl leading-none">&times;</button>
+    </div>
+
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Payment Method</label>
+    <div class="grid grid-cols-2 gap-2 mb-5">
+      <button class="method-card active" onclick="selectMethod(this)"><span class="text-xl">📱</span><span class="text-sm font-semibold">M-Pesa</span></button>
+      <button class="method-card" onclick="selectMethod(this)"><span class="text-xl">💳</span><span class="text-sm font-semibold">Paystack</span></button>
+      <button class="method-card" onclick="selectMethod(this)"><span class="text-xl">🦊</span><span class="text-sm font-semibold">MetaMask</span></button>
+      <button class="method-card" onclick="selectMethod(this)"><span class="text-xl">🔗</span><span class="text-sm font-semibold">WalletConnect</span></button>
+    </div>
+
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Amount (USD)</label>
+    <div class="relative mb-2">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted font-bold">$</span>
+      <input id="deposit-amount" type="number" class="input-field pl-8" placeholder="0.00" min="5" />
+    </div>
+    <div class="flex gap-2 mb-5">
+      <button class="token-badge" onclick="setAmt('deposit-amount',50)">$50</button>
+      <button class="token-badge" onclick="setAmt('deposit-amount',100)">$100</button>
+      <button class="token-badge" onclick="setAmt('deposit-amount',250)">$250</button>
+      <button class="token-badge" onclick="setAmt('deposit-amount',500)">$500</button>
+    </div>
+
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Token</label>
+    <div class="flex gap-2 mb-5">
+      <button class="token-badge active" onclick="selectToken(this)">USDC</button>
+      <button class="token-badge" onclick="selectToken(this)">USDT</button>
+      <button class="token-badge" onclick="selectToken(this)">DAI</button>
+    </div>
+
+    <div class="card-elevated p-3 mb-5 flex justify-between text-sm">
+      <span class="text-muted">Processing fee</span>
+      <span class="font-semibold text-snow">$0.00 (first deposit free)</span>
+    </div>
+
+    <button class="btn-primary w-full py-3 text-base" onclick="confirmDeposit()">Confirm Deposit</button>
+  </div>
+</div>
+
+<!-- WITHDRAW MODAL -->
+<div class="modal-overlay" id="modal-withdraw">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display text-xl font-bold text-snow">Withdraw Funds</h3>
+      <button onclick="closeModal('withdraw')" class="text-muted hover:text-snow transition-colors text-2xl leading-none">&times;</button>
+    </div>
+
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Destination</label>
+    <div class="grid grid-cols-2 gap-2 mb-5">
+      <button class="method-card active" onclick="selectMethod(this)"><span class="text-xl">📱</span><span class="text-sm font-semibold">M-Pesa</span></button>
+      <button class="method-card" onclick="selectMethod(this)"><span class="text-xl">🏦</span><span class="text-sm font-semibold">Bank Transfer</span></button>
+    </div>
+
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Amount</label>
+    <div class="relative mb-2">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted font-bold">$</span>
+      <input type="number" class="input-field pl-8" placeholder="0.00" />
+    </div>
+    <p class="text-xs text-muted mb-5">Available: $2,847.50 · Daily limit: $700 remaining</p>
+
+    <div class="card-elevated p-3 mb-5">
+      <div class="flex justify-between text-sm mb-1">
+        <span class="text-muted">Processing fee</span><span class="text-snow">0.5% (min $1)</span>
+      </div>
+      <div class="flex justify-between text-sm">
+        <span class="text-muted">Estimated arrival</span><span class="text-snow">Instant – 2 hours</span>
+      </div>
+    </div>
+
+    <button class="btn-primary w-full py-3 text-base">Confirm Withdrawal</button>
+  </div>
+</div>
+
+<!-- SEND MODAL -->
+<div class="modal-overlay" id="modal-send">
+  <div class="modal-box">
+    <div class="flex items-center justify-between mb-6">
+      <h3 class="font-display text-xl font-bold text-snow">Send to User</h3>
+      <button onclick="closeModal('send')" class="text-muted hover:text-snow transition-colors text-2xl leading-none">&times;</button>
+    </div>
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Recipient</label>
+    <input type="text" class="input-field mb-4" placeholder="Username or wallet address" />
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Amount</label>
+    <div class="relative mb-4">
+      <span class="absolute left-4 top-1/2 -translate-y-1/2 text-muted font-bold">$</span>
+      <input type="number" class="input-field pl-8" placeholder="0.00" />
+    </div>
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Token</label>
+    <div class="flex gap-2 mb-4">
+      <button class="token-badge active" onclick="selectToken(this)">USDC</button>
+      <button class="token-badge" onclick="selectToken(this)">USDT</button>
+      <button class="token-badge" onclick="selectToken(this)">DAI</button>
+    </div>
+    <label class="block text-xs font-semibold text-muted uppercase tracking-widest mb-2">Note (optional)</label>
+    <input type="text" class="input-field mb-6" placeholder="Add a message..." />
+    <button class="btn-primary w-full py-3 text-base">Send Funds</button>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="modal-success">
+  <div class="modal-box text-center">
+    <div class="w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-5" style="background:rgba(46,204,113,0.15);">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#2ECC71" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+    </div>
+    <h3 class="font-display text-2xl font-extrabold text-snow mb-2">Deposit Initiated!</h3>
+    <p class="text-muted text-sm mb-6 leading-relaxed">Your deposit is being processed.<br/>Funds typically arrive within a few minutes.</p>
+    <button class="btn-primary px-10 py-3" onclick="closeModal('success')">Done</button>
+  </div>
+</div>
+
+<script>
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.modal-overlay').forEach(m => {
+    m.addEventListener('click', e => { if (e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; } });
+  });
+
+  function selectMethod(el) {
+    el.closest('.grid').querySelectorAll('.method-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function selectToken(el) {
+    el.closest('.flex').querySelectorAll('.token-badge').forEach(b => b.classList.remove('active'));
+    el.classList.add('active');
+  }
+  function setAmt(id, v) { document.getElementById(id).value = v; }
+
+  function confirmDeposit() {
+    closeModal('deposit');
+    openModal('success');
+  }
+
+  function filterTx(btn, filter) {
+    btn.closest('.flex').querySelectorAll('.tab-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderTransactions(filter);
+  }
+
+  const transactions = [
+    { icon:'📱', label:'M-Pesa Deposit', date:'Feb 20, 2026 · 14:32', amount:'+$200.00', status:'completed', cat:'deposit' },
+    { icon:'⚽', label:'Won: Nigeria vs Ghana market', date:'Feb 18, 2026 · 09:15', amount:'+$74.63', status:'completed', cat:'trade' },
+    { icon:'🗳️', label:'Placed YES: Kenya 2027 Elections', date:'Feb 16, 2026 · 18:00', amount:'-$100.00', status:'completed', cat:'trade' },
+    { icon:'💳', label:'Paystack Deposit', date:'Feb 15, 2026 · 11:20', amount:'+$500.00', status:'completed', cat:'deposit' },
+    { icon:'🎵', label:'Lost: Burna Boy Grammy 2026', date:'Feb 12, 2026 · 21:05', amount:'-$50.00', status:'completed', cat:'trade' },
+    { icon:'🏦', label:'Bank Withdrawal', date:'Feb 10, 2026 · 09:45', amount:'-$300.00', status:'completed', cat:'withdraw' },
+    { icon:'₿', label:'Placed YES: Bitcoin $200K by 2026', date:'Feb 8, 2026 · 16:33', amount:'-$75.00', status:'completed', cat:'trade' },
+    { icon:'🦊', label:'MetaMask Deposit', date:'Feb 5, 2026 · 08:00', amount:'+$500.00', status:'completed', cat:'deposit' },
+    { icon:'⭐', label:'Won: Wizkid Album Release', date:'Feb 2, 2026 · 20:00', amount:'+$112.00', status:'completed', cat:'trade' },
+    { icon:'📱', label:'M-Pesa Withdrawal', date:'Jan 30, 2026 · 12:00', amount:'-$150.00', status:'pending', cat:'withdraw' },
+  ];
+
+  function renderTransactions(filter) {
+    const rows = filter === 'all' ? transactions : transactions.filter(t => t.cat === filter);
+    document.getElementById('tx-list').innerHTML = rows.map(tx => `
+      <div class="tx-row">
+        <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-xl" style="background:rgba(255,255,255,0.05);">${tx.icon}</div>
+        <div class="flex-1 min-w-0">
+          <p class="text-sm font-semibold text-snow truncate">${tx.label}</p>
+          <p class="text-xs text-muted">${tx.date}</p>
+        </div>
+        <div class="text-right flex-shrink-0">
+          <p class="text-sm font-bold mb-1" style="color:${tx.amount.startsWith('+') ? '#2ECC71' : '#F6F8F9'}">${tx.amount}</p>
+          <span class="status-badge status-${tx.status}">${tx.status.charAt(0).toUpperCase() + tx.status.slice(1)}</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  renderTransactions('all');
+</script>
+</body>
+</html>

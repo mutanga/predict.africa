@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1A2F" />
+  <title>Blog — PredictAfrica</title>
+
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/Predict.Africa.png" />
+  <link rel="icon" type="image/png" href="/Predict.Africa.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0A1A2F', surface: '#0E2340', elevated: '#132A4A',
+            teal: { DEFAULT: '#04C2C9', dark: '#028F94', light: '#3DD6DC' },
+            gold: { DEFAULT: '#D9A441', dark: '#B8832A', light: '#E8BC6A' },
+            snow: '#F6F8F9', muted: '#8B9CB3',
+          },
+          fontFamily: { display: ['Montserrat', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #0A1A2F; color: #F6F8F9; font-family: 'Inter', sans-serif; }
+
+    .nav-glass {
+      background: rgba(10,26,47,0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(4,194,201,0.12);
+    }
+
+    .post-card {
+      background: #0E2340;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    .post-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(4,194,201,0.3);
+      box-shadow: 0 8px 32px rgba(4,194,201,0.1);
+    }
+
+    .post-card-featured {
+      background: #0E2340;
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 20px;
+      overflow: hidden;
+      cursor: pointer;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .post-card-featured:hover { transform: translateY(-3px); border-color: rgba(4,194,201,0.3); }
+
+    .post-thumb {
+      width: 100%; aspect-ratio: 16/9;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; position: relative; overflow: hidden;
+    }
+    .tag-pill {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .cat-filter {
+      padding: 7px 18px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: transparent;
+      color: #8B9CB3;
+    }
+    .cat-filter:hover { color: #F6F8F9; border-color: rgba(255,255,255,0.2); }
+    .cat-filter.active { background: rgba(4,194,201,0.12); border-color: #04C2C9; color: #04C2C9; }
+
+    .fade-up { opacity: 0; transform: translateY(16px); transition: opacity 0.5s ease, transform 0.5s ease; }
+    .fade-up.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav-glass fixed top-0 left-0 right-0 z-50">
+  <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+    <a href="/index.html" class="flex items-center gap-2">
+      <img src="/Predict.Africa.png" alt="PredictAfrica" class="h-9 w-auto" />
+    </a>
+    <div class="hidden md:flex items-center gap-8">
+      <a href="/markets.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Markets</a>
+      <a href="/create-market.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Create</a>
+      <a href="/leaderboard.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Leaderboard</a>
+      <a href="/blog.html" class="text-sm font-semibold text-teal">Blog</a>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/auth.html" class="text-sm font-semibold text-muted hover:text-snow transition-colors">Sign In</a>
+      <a href="/auth.html?tab=signup" class="text-sm font-semibold text-white px-4 py-2 rounded-lg" style="background:linear-gradient(135deg,#04C2C9,#028F94);">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<main class="max-w-7xl mx-auto px-6 pt-28 pb-20">
+
+  <!-- HEADER -->
+  <div class="mb-10 fade-up">
+    <p class="text-xs font-bold uppercase tracking-widest text-teal mb-2">PredictAfrica Blog</p>
+    <h1 class="font-display text-4xl font-extrabold text-snow mb-3" style="letter-spacing:-0.03em;">Insights &amp; Analysis</h1>
+    <p class="text-muted max-w-xl leading-relaxed">Market breakdowns, prediction strategies, African politics, sports analysis, and platform updates from the PredictAfrica team.</p>
+  </div>
+
+  <!-- CATEGORY FILTERS -->
+  <div class="flex gap-2 flex-wrap mb-10 fade-up">
+    <button class="cat-filter active" data-cat="all">All Posts</button>
+    <button class="cat-filter" data-cat="analysis">Analysis</button>
+    <button class="cat-filter" data-cat="guide">Guides</button>
+    <button class="cat-filter" data-cat="politics">Politics</button>
+    <button class="cat-filter" data-cat="sports">Sports</button>
+    <button class="cat-filter" data-cat="crypto">Crypto &amp; Web3</button>
+    <button class="cat-filter" data-cat="updates">Updates</button>
+  </div>
+
+  <!-- FEATURED POST -->
+  <a href="#" class="post-card-featured grid md:grid-cols-2 mb-10 fade-up">
+    <div class="post-thumb" style="background:linear-gradient(135deg,#04C2C9 0%,#028F94 50%,#0A1A2F 100%); min-height:280px;">
+      <span style="font-size:5rem; opacity:0.3;">🏟️</span>
+      <div style="position:absolute;bottom:16px;left:16px;">
+        <span class="tag-pill" style="background:rgba(4,194,201,0.2); color:#04C2C9;">Featured</span>
+      </div>
+    </div>
+    <div class="p-8 flex flex-col justify-center">
+      <div class="flex items-center gap-2 mb-3">
+        <span class="tag-pill" style="background:rgba(46,204,113,0.12); color:#2ECC71;">Analysis</span>
+        <span class="text-xs text-muted">Feb 19, 2026</span>
+      </div>
+      <h2 class="font-display text-2xl font-extrabold text-snow mb-3" style="letter-spacing:-0.02em; line-height:1.3;">AFCON 2027: Why Morocco is the Smart Money Favourite</h2>
+      <p class="text-muted text-sm leading-relaxed mb-5">We break down the PredictAfrica market data, squad depth, and hosting advantage to understand why Morocco is trading at 28% — and whether that's undervalued or overpriced.</p>
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold" style="background:linear-gradient(135deg,#D9A441,#B8832A);">A</div>
+        <div>
+          <p class="text-sm font-semibold text-snow">Amara Diallo</p>
+          <p class="text-xs text-muted">Sports Analyst</p>
+        </div>
+        <span class="ml-auto text-xs text-muted">8 min read</span>
+      </div>
+    </div>
+  </a>
+
+  <!-- POSTS GRID -->
+  <div id="posts-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+  <!-- LOAD MORE -->
+  <div class="text-center mt-12 fade-up">
+    <button class="text-sm font-semibold px-8 py-3 rounded-xl text-muted hover:text-teal transition-colors" style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08);">
+      Load More Posts
+    </button>
+  </div>
+
+</main>
+
+<!-- FOOTER MINI -->
+<footer style="border-top:1px solid rgba(255,255,255,0.06); padding:24px 0; margin-top:40px;">
+  <div class="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-between gap-4">
+    <p class="text-xs text-muted">© 2026 PredictAfrica — Africa on the Move.</p>
+    <div class="flex gap-5">
+      <a href="/legal.html" class="text-xs text-muted hover:text-snow transition-colors">Terms</a>
+      <a href="/legal.html#privacy" class="text-xs text-muted hover:text-snow transition-colors">Privacy</a>
+      <a href="/help.html" class="text-xs text-muted hover:text-snow transition-colors">Help</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const posts = [
+    {
+      cat: 'guide', catColor: '#9B59B6', catLabel: 'Guide',
+      thumb: 'linear-gradient(135deg,#9B59B6,#5B2C6F)',
+      icon: '📚', date: 'Feb 17, 2026', readTime: '6 min',
+      title: "How to Read a Prediction Market: A Beginner's Guide",
+      excerpt: 'Probabilities, liquidity, AMMs — we demystify the mechanics so you can make smarter predictions on PredictAfrica.',
+      author: 'Chisom Okafor', authorRole: 'Product',
+    },
+    {
+      cat: 'politics', catColor: '#E74C3C', catLabel: 'Politics',
+      thumb: 'linear-gradient(135deg,#E74C3C,#922B21)',
+      icon: '🏛️', date: 'Feb 15, 2026', readTime: '10 min',
+      title: "Nigeria 2027: Five Scenarios the Markets Are Pricing In",
+      excerpt: "We analyse the election market data across five political scenarios — and what the crowd is saying about Tinubu's chances.",
+      author: 'Yemi Balogun', authorRole: 'Political Analyst',
+    },
+    {
+      cat: 'crypto', catColor: '#F7931A', catLabel: 'Crypto & Web3',
+      thumb: 'linear-gradient(135deg,#F7931A,#A0522D)',
+      icon: '₿', date: 'Feb 13, 2026', readTime: '7 min',
+      title: 'Why Stablecoins Are the Key to Prediction Markets in Africa',
+      excerpt: 'FX volatility, inflation, and banking barriers make stablecoins essential. Here is how PredictAfrica solves the Africa payments problem.',
+      author: 'Kwame Asante', authorRole: 'Web3 Lead',
+    },
+    {
+      cat: 'sports', catColor: '#04C2C9', catLabel: 'Sports',
+      thumb: 'linear-gradient(135deg,#04C2C9,#028F94)',
+      icon: '⚽', date: 'Feb 10, 2026', readTime: '5 min',
+      title: "2026 World Cup: Africa's Five Teams — Who Goes Deepest?",
+      excerpt: 'Senegal, Nigeria, Egypt, Morocco, and Cameroon are all in. Our market data reveals which fans are putting their money where their mouth is.',
+      author: 'Amara Diallo', authorRole: 'Sports Analyst',
+    },
+    {
+      cat: 'analysis', catColor: '#2ECC71', catLabel: 'Analysis',
+      thumb: 'linear-gradient(135deg,#2ECC71,#1A8A4A)',
+      icon: '📊', date: 'Feb 7, 2026', readTime: '9 min',
+      title: 'January 2026: The Markets That Shocked Everyone',
+      excerpt: 'A look back at the biggest market resolutions of January — the upsets, the certainties, and the lessons for smarter prediction.',
+      author: 'Funmi Adeyemi', authorRole: 'Data Analyst',
+    },
+    {
+      cat: 'updates', catColor: '#D9A441', catLabel: 'Platform Update',
+      thumb: 'linear-gradient(135deg,#D9A441,#B8832A)',
+      icon: '🚀', date: 'Feb 3, 2026', readTime: '3 min',
+      title: 'PredictAfrica v2.1: Flutterwave Deposits, Faster Charts, New Categories',
+      excerpt: 'We shipped big this month. Flutterwave integration is live, market charts are 3x faster, and we added Celebrity and Music categories.',
+      author: 'The PA Team', authorRole: 'Engineering',
+    },
+  ];
+
+  function renderPosts(filter) {
+    const filtered = filter === 'all' ? posts : posts.filter(p => p.cat === filter);
+    document.getElementById('posts-grid').innerHTML = filtered.map(p => `
+      <a href="#" class="post-card fade-up" style="opacity:1; transform:none;">
+        <div class="post-thumb" style="background:${p.thumb}; height:180px;">
+          <span style="font-size:3rem; opacity:0.25;">${p.icon}</span>
+          <div style="position:absolute;top:12px;left:12px;">
+            <span class="tag-pill" style="background:rgba(0,0,0,0.35); color:${p.catColor}; border:1px solid ${p.catColor}30;">${p.catLabel}</span>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center gap-2 mb-3">
+            <span class="text-xs text-muted">${p.date}</span>
+            <span class="text-muted">·</span>
+            <span class="text-xs text-muted">${p.readTime} read</span>
+          </div>
+          <h3 class="font-display text-base font-bold text-snow mb-2 leading-snug" style="letter-spacing:-0.01em;">${p.title}</h3>
+          <p class="text-muted text-sm leading-relaxed mb-4">${p.excerpt}</p>
+          <div class="flex items-center gap-2 pt-3" style="border-top:1px solid rgba(255,255,255,0.06);">
+            <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold text-white flex-shrink-0" style="background:linear-gradient(135deg,${p.catColor},${p.catColor}88);">${p.author[0]}</div>
+            <div>
+              <p class="text-xs font-semibold text-snow">${p.author}</p>
+              <p class="text-xs text-muted">${p.authorRole}</p>
+            </div>
+          </div>
+        </div>
+      </a>
+    `).join('');
+  }
+
+  document.querySelectorAll('.cat-filter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-filter').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderPosts(btn.dataset.cat);
+    });
+  });
+
+  // Scroll animations
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+  renderPosts('all');
+</script>
+</body>
+</html>

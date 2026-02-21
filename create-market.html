@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A1A2F" />
+  <title>Create Market — PredictAfrica</title>
+  <link rel="icon" type="image/png" href="/Predict.Africa.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { background: #0A1A2F; color: #F6F8F9; font-family: 'Inter', sans-serif; min-height: 100vh; -webkit-font-smoothing: antialiased; }
+    .nav-glass { background: rgba(10,26,47,0.9); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(4,194,201,0.1); }
+    .btn-ghost { background: transparent; color: #8B9CB3; font-weight: 500; padding: 8px 16px; border-radius: 8px; transition: color .15s, background .15s; font-size: .875rem; }
+    .btn-ghost:hover { color: #F6F8F9; background: rgba(255,255,255,0.05); }
+    .btn-primary { background: linear-gradient(135deg, #04C2C9, #028F94); color: #0A1A2F; font-weight: 700; border-radius: 10px; padding: 12px 24px; display: inline-flex; align-items: center; gap: 8px; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 20px rgba(4,194,201,0.25); border: none; cursor: pointer; font-family: 'Inter', sans-serif; font-size: .9375rem; }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(4,194,201,0.35); }
+    .btn-outline { background: transparent; color: #8B9CB3; font-weight: 600; border-radius: 10px; padding: 11px 24px; border: 1.5px solid rgba(255,255,255,0.15); transition: border-color .15s, color .15s; cursor: pointer; font-family: 'Inter', sans-serif; }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.35); color: #F6F8F9; }
+    .card { background: #0E2340; border: 1px solid rgba(4,194,201,0.12); border-radius: 16px; }
+    .form-input { width: 100%; background: #132A4A; border: 1px solid rgba(4,194,201,0.2); color: #F6F8F9; border-radius: 10px; padding: 11px 14px; font-size: .875rem; outline: none; transition: border-color .2s; font-family: 'Inter', sans-serif; }
+    .form-input:focus { border-color: rgba(4,194,201,0.45); box-shadow: 0 0 0 3px rgba(4,194,201,0.07); }
+    .form-input::placeholder { color: #8B9CB3; }
+    textarea.form-input { resize: vertical; min-height: 80px; line-height: 1.6; }
+    select.form-input { cursor: pointer; }
+    .form-label { display: block; font-size: .8125rem; font-weight: 600; color: #8B9CB3; text-transform: uppercase; letter-spacing: .05em; margin-bottom: 6px; }
+    .form-hint { font-size: .8rem; color: rgba(139,156,179,0.7); margin-top: 4px; }
+
+    /* Step indicator */
+    .step-dot { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .8125rem; font-weight: 700; flex-shrink: 0; transition: all .3s ease; border: 2px solid rgba(139,156,179,0.3); color: #8B9CB3; font-family: 'Montserrat', sans-serif; }
+    .step-dot.active { background: #04C2C9; border-color: #04C2C9; color: #0A1A2F; box-shadow: 0 0 0 4px rgba(4,194,201,0.15); }
+    .step-dot.done { background: rgba(4,194,201,0.15); border-color: rgba(4,194,201,0.4); color: #04C2C9; }
+    .step-connector { flex: 1; height: 1px; background: rgba(139,156,179,0.2); transition: background .3s; }
+    .step-connector.done { background: rgba(4,194,201,0.35); }
+    .step-label { font-size: .75rem; font-weight: 600; text-align: center; margin-top: 6px; color: #8B9CB3; transition: color .3s; }
+    .step-label.active { color: #04C2C9; }
+    .step-label.done { color: rgba(4,194,201,0.7); }
+
+    /* Outcome cards */
+    .outcome-card { background: #132A4A; border: 1px solid rgba(4,194,201,0.15); border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap-10; }
+
+    /* Radio / Checkbox custom */
+    .radio-option { display: flex; align-items: flex-start; gap: 10px; padding: 12px 14px; border-radius: 10px; border: 1.5px solid rgba(4,194,201,0.15); cursor: pointer; transition: border-color .2s, background .2s; }
+    .radio-option:hover { border-color: rgba(4,194,201,0.3); background: rgba(4,194,201,0.03); }
+    .radio-option.selected { border-color: #04C2C9; background: rgba(4,194,201,0.07); }
+    .radio-option input { margin-top: 2px; accent-color: #04C2C9; }
+
+    /* Slider */
+    .fee-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 999px; background: rgba(4,194,201,0.15); outline: none; }
+    .fee-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #04C2C9; cursor: pointer; box-shadow: 0 0 0 4px rgba(4,194,201,0.18); }
+
+    /* Token option */
+    .token-opt { flex: 1; padding: 10px; border-radius: 10px; border: 1.5px solid rgba(4,194,201,0.15); text-align: center; cursor: pointer; transition: all .2s; font-size: .8125rem; font-weight: 600; color: #8B9CB3; }
+    .token-opt:hover { border-color: rgba(4,194,201,0.35); color: #F6F8F9; }
+    .token-opt.selected { border-color: #04C2C9; background: rgba(4,194,201,0.1); color: #04C2C9; }
+
+    .review-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.05); gap: 12px; }
+    .review-row:last-child { border-bottom: none; }
+    .review-key { font-size: .8125rem; color: #8B9CB3; flex-shrink: 0; }
+    .review-val { font-size: .8125rem; font-weight: 600; text-align: right; }
+
+    ::-webkit-scrollbar { width: 6px; } ::-webkit-scrollbar-track { background: #0A1A2F; } ::-webkit-scrollbar-thumb { background: rgba(4,194,201,0.3); border-radius: 999px; }
+    #mobile-menu { display: none; } #mobile-menu.open { display: block; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="fixed top-0 left-0 right-0 z-50 nav-glass">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2"><img src="./Predict.Africa.png" alt="PredictAfrica" class="h-9 w-auto" /></a>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="markets.html" class="btn-ghost">Markets</a>
+      <a href="leaderboard.html" class="btn-ghost">Leaderboard</a>
+    </div>
+    <div class="hidden md:flex items-center gap-3">
+      <a href="auth.html" class="btn-ghost">Sign In</a>
+      <a href="auth.html#signup" style="background:linear-gradient(135deg,#04C2C9,#028F94); color:#0A1A2F; font-weight:700; border-radius:10px; padding:10px 18px; font-size:.875rem; display:inline-flex; align-items:center; gap:6px;">Get Started</a>
+    </div>
+    <button id="menu-btn" class="md:hidden p-2 rounded-lg hover:bg-white/5" aria-label="Menu">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="pt-16" style="background:linear-gradient(180deg,#0B1E35 0%,#0A1A2F 100%);">
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-8">
+    <h1 class="font-display font-extrabold text-3xl mb-1" style="letter-spacing:-0.02em;">Create a Market</h1>
+    <p class="text-muted text-sm">Set up a prediction market in 4 steps. Earn fees when others trade.</p>
+  </div>
+</div>
+
+<!-- STEP INDICATOR -->
+<div class="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+  <div class="flex items-start gap-0">
+    <div class="flex flex-col items-center">
+      <div class="step-dot active" id="dot-1">1</div>
+      <div class="step-label active" id="lbl-1">Details</div>
+    </div>
+    <div class="step-connector mt-4" id="conn-1-2"></div>
+    <div class="flex flex-col items-center">
+      <div class="step-dot" id="dot-2">2</div>
+      <div class="step-label" id="lbl-2">Resolution</div>
+    </div>
+    <div class="step-connector mt-4" id="conn-2-3"></div>
+    <div class="flex flex-col items-center">
+      <div class="step-dot" id="dot-3">3</div>
+      <div class="step-label" id="lbl-3">Liquidity</div>
+    </div>
+    <div class="step-connector mt-4" id="conn-3-4"></div>
+    <div class="flex flex-col items-center">
+      <div class="step-dot" id="dot-4">4</div>
+      <div class="step-label" id="lbl-4">Review</div>
+    </div>
+  </div>
+</div>
+
+<!-- STEP PANELS -->
+<div class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+
+  <!-- ── STEP 1: Details ── -->
+  <div id="step-1" class="card p-6 sm:p-8 space-y-6">
+    <h2 class="font-display font-bold text-xl">Market Details</h2>
+
+    <div>
+      <label class="form-label">Market Question *</label>
+      <input type="text" id="f-title" class="form-input" placeholder="e.g. Will Nigeria qualify for the 2026 FIFA World Cup?" maxlength="120" />
+      <p class="form-hint" id="title-count">0 / 120 characters</p>
+    </div>
+
+    <div>
+      <label class="form-label">Description</label>
+      <textarea id="f-desc" class="form-input" placeholder="Provide context, background information, and why this market matters…" rows="4"></textarea>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Category *</label>
+        <select id="f-category" class="form-input">
+          <option value="">Select category…</option>
+          <option value="football">⚽ Football</option>
+          <option value="elections">🗳️ Elections</option>
+          <option value="sports">🏃 Sports</option>
+          <option value="music">🎵 Music</option>
+          <option value="politics">🏛️ Politics</option>
+          <option value="celebs">⭐ Celebs</option>
+          <option value="crypto">₿ Crypto</option>
+          <option value="economy">📈 Economy</option>
+          <option value="tech">💻 Tech</option>
+        </select>
+      </div>
+      <div>
+        <label class="form-label">Tags (comma separated)</label>
+        <input type="text" id="f-tags" class="form-input" placeholder="Nigeria, FIFA, Football" />
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Market Type *</label>
+      <div class="space-y-2">
+        <label class="radio-option selected" id="type-binary" onclick="setMarketType('binary')">
+          <input type="radio" name="market-type" value="binary" checked />
+          <div>
+            <p class="text-sm font-semibold">Binary (YES / NO)</p>
+            <p class="text-xs text-muted mt-0.5">Simple two-outcome market — most common.</p>
+          </div>
+        </label>
+        <label class="radio-option" id="type-multiple" onclick="setMarketType('multiple')">
+          <input type="radio" name="market-type" value="multiple" />
+          <div>
+            <p class="text-sm font-semibold">Multiple Choice</p>
+            <p class="text-xs text-muted mt-0.5">3+ outcomes — good for elections, award nominations, etc.</p>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <!-- Binary outcomes (shown by default) -->
+    <div id="binary-outcomes">
+      <label class="form-label">Outcomes</label>
+      <div class="grid grid-cols-2 gap-3">
+        <div class="outcome-card" style="border-color:rgba(4,194,201,0.3);">
+          <div class="w-3 h-3 rounded-full flex-shrink-0" style="background:#04C2C9;"></div>
+          <span class="text-sm font-semibold ml-2" style="color:#04C2C9;">YES</span>
+        </div>
+        <div class="outcome-card" style="border-color:rgba(255,79,109,0.3);">
+          <div class="w-3 h-3 rounded-full flex-shrink-0" style="background:#FF4F6D;"></div>
+          <span class="text-sm font-semibold ml-2" style="color:#FF4F6D;">NO</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multiple outcomes (hidden) -->
+    <div id="multiple-outcomes" class="hidden">
+      <label class="form-label">Outcomes (min. 3)</label>
+      <div id="outcomes-list" class="space-y-2">
+        <div class="flex gap-2"><input type="text" class="form-input" placeholder="Outcome A" /><button onclick="removeOutcome(this)" class="px-3 py-2 rounded-lg text-muted hover:text-red-400 hover:bg-red-400/10 transition-colors text-lg flex-shrink-0">×</button></div>
+        <div class="flex gap-2"><input type="text" class="form-input" placeholder="Outcome B" /><button onclick="removeOutcome(this)" class="px-3 py-2 rounded-lg text-muted hover:text-red-400 hover:bg-red-400/10 transition-colors text-lg flex-shrink-0">×</button></div>
+        <div class="flex gap-2"><input type="text" class="form-input" placeholder="Outcome C" /><button onclick="removeOutcome(this)" class="px-3 py-2 rounded-lg text-muted hover:text-red-400 hover:bg-red-400/10 transition-colors text-lg flex-shrink-0">×</button></div>
+      </div>
+      <button onclick="addOutcome()" class="mt-2 flex items-center gap-1.5 text-xs font-semibold transition-colors" style="color:#04C2C9;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        Add outcome
+      </button>
+    </div>
+
+    <div class="flex justify-end">
+      <button class="btn-primary" onclick="goToStep(2)">
+        Next: Resolution Rules
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── STEP 2: Resolution ── -->
+  <div id="step-2" class="card p-6 sm:p-8 space-y-6 hidden">
+    <h2 class="font-display font-bold text-xl">Resolution Rules</h2>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Resolution Date *</label>
+        <input type="date" id="f-date" class="form-input" />
+      </div>
+      <div>
+        <label class="form-label">Resolution Time (UTC)</label>
+        <input type="time" id="f-time" class="form-input" value="18:00" />
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Resolution Rules *</label>
+      <textarea id="f-rules" class="form-input" placeholder="Explain exactly how this market will be resolved. What counts as YES? What counts as NO? Which source will be used?" rows="5"></textarea>
+      <p class="form-hint">Be precise. Ambiguous rules lead to disputes.</p>
+    </div>
+
+    <div>
+      <label class="form-label">Allowable Evidence</label>
+      <div class="grid sm:grid-cols-2 gap-2">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl cursor-pointer border transition-colors" style="border-color:rgba(255,255,255,0.08);">
+          <input type="checkbox" checked style="accent-color:#04C2C9;" />
+          <span class="text-sm font-medium">Official announcement</span>
+        </label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl cursor-pointer border transition-colors" style="border-color:rgba(255,255,255,0.08);">
+          <input type="checkbox" checked style="accent-color:#04C2C9;" />
+          <span class="text-sm font-medium">Statistics / data</span>
+        </label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl cursor-pointer border transition-colors" style="border-color:rgba(255,255,255,0.08);">
+          <input type="checkbox" style="accent-color:#04C2C9;" />
+          <span class="text-sm font-medium">Social media posts</span>
+        </label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl cursor-pointer border transition-colors" style="border-color:rgba(255,255,255,0.08);">
+          <input type="checkbox" checked style="accent-color:#04C2C9;" />
+          <span class="text-sm font-medium">On-chain transaction</span>
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Oracle / Resolution Source *</label>
+      <div class="space-y-2">
+        <label class="radio-option" onclick="selectOracle(this)" style="cursor:pointer;">
+          <input type="radio" name="oracle" value="chainlink" />
+          <div>
+            <p class="text-sm font-semibold">Chainlink Oracle <span class="ml-1 px-1.5 py-0.5 rounded text-xs" style="background:rgba(55,91,210,0.15); color:#375BD2;">Recommended</span></p>
+            <p class="text-xs text-muted mt-0.5">Decentralised, tamper-proof. Best for on-chain events (price feeds, etc.).</p>
+          </div>
+        </label>
+        <label class="radio-option selected" onclick="selectOracle(this)" style="cursor:pointer;">
+          <input type="radio" name="oracle" value="admin" checked />
+          <div>
+            <p class="text-sm font-semibold">Admin Oracle</p>
+            <p class="text-xs text-muted mt-0.5">PredictAfrica team resolves based on evidence. 48h dispute window.</p>
+          </div>
+        </label>
+        <label class="radio-option" onclick="selectOracle(this)" style="cursor:pointer;">
+          <input type="radio" name="oracle" value="community" />
+          <div>
+            <p class="text-sm font-semibold">Community Vote</p>
+            <p class="text-xs text-muted mt-0.5">Token holders vote on resolution. More decentralised but slower.</p>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Dispute Window</label>
+      <select id="f-dispute" class="form-input">
+        <option value="24">24 hours</option>
+        <option value="48" selected>48 hours (recommended)</option>
+        <option value="72">72 hours</option>
+        <option value="168">7 days</option>
+      </select>
+      <p class="form-hint">Time allowed to raise a dispute after resolution is proposed.</p>
+    </div>
+
+    <div class="flex justify-between">
+      <button class="btn-outline" onclick="goToStep(1)">← Back</button>
+      <button class="btn-primary" onclick="goToStep(3)">
+        Next: Liquidity
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── STEP 3: Liquidity ── -->
+  <div id="step-3" class="card p-6 sm:p-8 space-y-6 hidden">
+    <h2 class="font-display font-bold text-xl">Liquidity & Fees</h2>
+
+    <div>
+      <label class="form-label">Accepted Token</label>
+      <div class="flex gap-3">
+        <button class="token-opt selected" onclick="selectToken(this)">USDC</button>
+        <button class="token-opt" onclick="selectToken(this)">USDT</button>
+        <button class="token-opt" onclick="selectToken(this)">DAI</button>
+      </div>
+      <p class="form-hint">Payouts will be in the selected token.</p>
+    </div>
+
+    <div>
+      <label class="form-label">Initial Liquidity *</label>
+      <div class="flex items-center gap-3">
+        <div class="relative flex-1">
+          <input type="number" id="f-liquidity" class="form-input" placeholder="500" min="10" value="500" />
+        </div>
+        <span class="text-sm font-semibold text-muted">USDC</span>
+      </div>
+      <p class="form-hint">Min $50 · You'll get LP tokens representing your pool share. Earn fees on every trade.</p>
+    </div>
+
+    <div>
+      <label class="form-label">Platform Fee: <span id="fee-display" style="color:#04C2C9;">1.5%</span></label>
+      <input type="range" id="f-fee" class="fee-slider" min="0.5" max="5" step="0.5" value="1.5" oninput="document.getElementById('fee-display').textContent=this.value+'%'" />
+      <div class="flex justify-between text-xs text-muted mt-1"><span>0.5% (min)</span><span>5% (max)</span></div>
+      <p class="form-hint">Fee charged on every trade. You earn a portion as market creator.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 gap-4">
+      <div>
+        <label class="form-label">Min Stake</label>
+        <div class="flex items-center gap-2">
+          <input type="number" id="f-min" class="form-input" value="1" min="1" />
+          <span class="text-xs text-muted">USDC</span>
+        </div>
+      </div>
+      <div>
+        <label class="form-label">Max Stake</label>
+        <div class="flex items-center gap-2">
+          <input type="number" id="f-max" class="form-input" value="10000" min="1" />
+          <span class="text-xs text-muted">USDC</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <label class="form-label">Liquidity Model</label>
+      <div class="space-y-2">
+        <label class="radio-option selected" onclick="selectOracle(this)" style="cursor:pointer;">
+          <input type="radio" name="liq-model" value="amm" checked />
+          <div>
+            <p class="text-sm font-semibold">AMM (Automated Market Maker)</p>
+            <p class="text-xs text-muted mt-0.5">Uses LMSR bonding curve. Prices update automatically. Best for most markets.</p>
+          </div>
+        </label>
+        <label class="radio-option" onclick="selectOracle(this)" style="cursor:pointer;">
+          <input type="radio" name="liq-model" value="orderbook" />
+          <div>
+            <p class="text-sm font-semibold">Order Book</p>
+            <p class="text-xs text-muted mt-0.5">Limit orders matched peer-to-peer. Better price discovery for liquid markets.</p>
+          </div>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex justify-between">
+      <button class="btn-outline" onclick="goToStep(2)">← Back</button>
+      <button class="btn-primary" onclick="goToStep(4)">
+        Review Market
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ── STEP 4: Review ── -->
+  <div id="step-4" class="space-y-5 hidden">
+    <!-- Preview card -->
+    <div class="card p-6 sm:p-8">
+      <div class="flex items-center justify-between mb-5">
+        <h2 class="font-display font-bold text-xl">Review & Publish</h2>
+        <span class="px-3 py-1 rounded-full text-xs font-bold" style="background:rgba(217,164,65,0.1); color:#D9A441; border:1px solid rgba(217,164,65,0.2);">Preview</span>
+      </div>
+
+      <div class="space-y-1">
+        <div class="review-row"><span class="review-key">Question</span><span class="review-val" id="rv-title" style="color:#F6F8F9;">—</span></div>
+        <div class="review-row"><span class="review-key">Category</span><span class="review-val" id="rv-category">—</span></div>
+        <div class="review-row"><span class="review-key">Market Type</span><span class="review-val" id="rv-type">Binary (YES / NO)</span></div>
+        <div class="review-row"><span class="review-key">Resolution Date</span><span class="review-val" id="rv-date">—</span></div>
+        <div class="review-row"><span class="review-key">Oracle</span><span class="review-val" id="rv-oracle" style="color:#04C2C9;">Admin Oracle</span></div>
+        <div class="review-row"><span class="review-key">Dispute Window</span><span class="review-val" id="rv-dispute">48 hours</span></div>
+        <div class="review-row"><span class="review-key">Initial Liquidity</span><span class="review-val" id="rv-liquidity" style="color:#D9A441;">—</span></div>
+        <div class="review-row"><span class="review-key">Platform Fee</span><span class="review-val" id="rv-fee">1.5%</span></div>
+        <div class="review-row"><span class="review-key">Min / Max Stake</span><span class="review-val" id="rv-stakes">$1 / $10,000</span></div>
+        <div class="review-row"><span class="review-key">Token</span><span class="review-val" id="rv-token">USDC</span></div>
+      </div>
+    </div>
+
+    <!-- Rules preview -->
+    <div class="card p-6">
+      <h3 class="font-display font-bold text-sm uppercase tracking-wider text-muted mb-3">Resolution Rules</h3>
+      <p class="text-sm text-muted leading-relaxed" id="rv-rules">—</p>
+    </div>
+
+    <!-- Risk warning -->
+    <div class="rounded-xl p-4" style="background:rgba(217,164,65,0.06); border:1px solid rgba(217,164,65,0.2);">
+      <div class="flex gap-3">
+        <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2" stroke-linecap="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <p class="text-xs text-muted/90 leading-relaxed">
+          <strong class="text-snow/80">Before publishing:</strong> Ensure your resolution rules are clear and unambiguous. Vague markets may be flagged for review. Once published with liquidity, the market cannot be cancelled — only resolved.
+        </p>
+      </div>
+    </div>
+
+    <div class="flex flex-col sm:flex-row gap-3">
+      <button class="btn-outline flex-1" onclick="goToStep(3)">← Edit Market</button>
+      <button class="btn-primary flex-1 justify-center" onclick="publishMarket()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Publish Market
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Success modal -->
+<div id="publish-modal" class="fixed inset-0 z-50 flex items-center justify-center p-4 hidden">
+  <div class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+  <div class="relative card p-8 max-w-sm w-full text-center" style="box-shadow:0 24px 64px rgba(0,0,0,0.6);">
+    <div class="w-16 h-16 rounded-2xl flex items-center justify-center mx-auto mb-5" style="background:rgba(4,194,201,0.1); border:1px solid rgba(4,194,201,0.25);">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#04C2C9" stroke-width="2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    </div>
+    <h3 class="font-display font-bold text-2xl mb-2">Market Published! 🎉</h3>
+    <p class="text-muted text-sm leading-relaxed mb-5">Your market is live. Share it to attract traders and earn creator fees.</p>
+    <div class="space-y-2">
+      <a href="market-detail.html" class="btn-primary w-full justify-center">View My Market</a>
+      <a href="markets.html" class="block w-full py-3 rounded-xl text-sm font-semibold text-muted border transition-colors" style="border-color:rgba(255,255,255,0.1);">Browse All Markets</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentStep = 1;
+  const totalSteps = 4;
+
+  function goToStep(n) {
+    // Hide current
+    document.getElementById('step-' + currentStep)?.classList.add('hidden');
+    // Show new
+    document.getElementById('step-' + n)?.classList.remove('hidden');
+
+    // Update dots
+    for (let i = 1; i <= totalSteps; i++) {
+      const dot = document.getElementById('dot-' + i);
+      const lbl = document.getElementById('lbl-' + i);
+      dot.className = 'step-dot' + (i === n ? ' active' : i < n ? ' done' : '');
+      lbl.className = 'step-label' + (i === n ? ' active' : i < n ? ' done' : '');
+    }
+    // Update connectors
+    for (let i = 1; i < totalSteps; i++) {
+      const conn = document.getElementById('conn-' + i + '-' + (i+1));
+      if (conn) conn.className = 'step-connector mt-4' + (n > i ? ' done' : '');
+    }
+
+    // Populate review
+    if (n === 4) populateReview();
+
+    currentStep = n;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setMarketType(type) {
+    document.getElementById('binary-outcomes').classList.toggle('hidden', type !== 'binary');
+    document.getElementById('multiple-outcomes').classList.toggle('hidden', type !== 'multiple');
+    document.getElementById('type-binary').className = 'radio-option' + (type === 'binary' ? ' selected' : '');
+    document.getElementById('type-multiple').className = 'radio-option' + (type === 'multiple' ? ' selected' : '');
+  }
+
+  function selectOracle(el) {
+    el.closest('.space-y-2').querySelectorAll('.radio-option').forEach(r => r.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+
+  function selectToken(btn) {
+    btn.closest('.flex').querySelectorAll('.token-opt').forEach(t => t.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function addOutcome() {
+    const list = document.getElementById('outcomes-list');
+    const div = document.createElement('div');
+    div.className = 'flex gap-2';
+    const letter = String.fromCharCode(65 + list.children.length);
+    div.innerHTML = `<input type="text" class="form-input" placeholder="Outcome ${letter}" /><button onclick="removeOutcome(this)" class="px-3 py-2 rounded-lg text-muted hover:text-red-400 hover:bg-red-400/10 transition-colors text-lg flex-shrink-0">×</button>`;
+    list.appendChild(div);
+  }
+
+  function removeOutcome(btn) {
+    const list = document.getElementById('outcomes-list');
+    if (list.children.length > 2) btn.parentElement.remove();
+  }
+
+  function populateReview() {
+    const title = document.getElementById('f-title').value || '—';
+    const cat = document.getElementById('f-category').value;
+    const catMap = { football:'⚽ Football', elections:'🗳️ Elections', sports:'🏃 Sports', music:'🎵 Music', politics:'🏛️ Politics', celebs:'⭐ Celebs', crypto:'₿ Crypto', economy:'📈 Economy', tech:'💻 Tech' };
+    const date = document.getElementById('f-date').value;
+    const liquidity = document.getElementById('f-liquidity').value;
+    const fee = document.getElementById('f-fee').value;
+    const min = document.getElementById('f-min').value;
+    const max = document.getElementById('f-max').value;
+    const rules = document.getElementById('f-rules').value || '—';
+    const oracle = document.querySelector('input[name="oracle"]:checked')?.value || 'admin';
+    const oracleMap = { chainlink:'Chainlink Oracle', admin:'Admin Oracle', community:'Community Vote' };
+    const dispute = document.getElementById('f-dispute').value;
+    const token = document.querySelector('.token-opt.selected')?.textContent || 'USDC';
+
+    document.getElementById('rv-title').textContent = title;
+    document.getElementById('rv-category').textContent = catMap[cat] || cat || '—';
+    document.getElementById('rv-date').textContent = date ? new Date(date).toLocaleDateString('en-GB', {day:'numeric',month:'long',year:'numeric'}) : '—';
+    document.getElementById('rv-liquidity').textContent = liquidity ? '$' + Number(liquidity).toLocaleString() + ' ' + token : '—';
+    document.getElementById('rv-fee').textContent = fee + '%';
+    document.getElementById('rv-stakes').textContent = '$' + min + ' / $' + Number(max).toLocaleString();
+    document.getElementById('rv-oracle').textContent = oracleMap[oracle];
+    document.getElementById('rv-dispute').textContent = dispute + ' hours';
+    document.getElementById('rv-token').textContent = token;
+    document.getElementById('rv-rules').textContent = rules;
+  }
+
+  function publishMarket() {
+    document.getElementById('publish-modal').classList.remove('hidden');
+  }
+
+  // Title char counter
+  document.getElementById('f-title').addEventListener('input', function() {
+    document.getElementById('title-count').textContent = this.value.length + ' / 120 characters';
+  });
+
+  // Default date to 3 months from now
+  const d = new Date(); d.setMonth(d.getMonth() + 3);
+  document.getElementById('f-date').value = d.toISOString().split('T')[0];
+
+  // Mobile menu
+  document.getElementById('menu-btn')?.addEventListener('click', () => {
+    document.getElementById('mobile-menu')?.classList.toggle('open');
+  });
+</script>
+</body>
+</html>
